@@ -104,6 +104,124 @@ namespace DVLD_BusinessLayer
             }
         }
 
+        public static clsPerson FindByNationalNo(string NationalNo)
+        {
+            int ID = -1;
+            string FirstName = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
+            DateTime DateOfBirth = DateTime.Now;
+            int CountryID = -1;
+            byte Gendor = 0;
+
+
+            if (clsPeopleDataAccess.GetPersonInfoByNationalNo(ref ID, NationalNo, ref FirstName, ref SecondName, ref ThirdName, ref LastName,
+                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
+                ref CountryID, ref ImagePath))
+            {
+                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
+                    DateOfBirth, Gendor, Address, Phone, Email,
+                    CountryID, ImagePath);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static clsPerson FindByFirstName(string FirstName)
+        {
+            int ID = -1;
+            string NationalNo = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
+            DateTime DateOfBirth = DateTime.Now;
+            int CountryID = -1;
+            byte Gendor = 0;
+
+
+            if (clsPeopleDataAccess.GetPersonInfoByFirstName(ref ID, ref NationalNo, FirstName, ref SecondName, ref ThirdName, ref LastName,
+                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
+                ref CountryID, ref ImagePath))
+            {
+                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
+                    DateOfBirth, Gendor, Address, Phone, Email,
+                    CountryID, ImagePath);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static clsPerson FindBySecondName(string SecondName)
+        {
+            int ID = -1;
+            string NationalNo = "", FirstName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
+            DateTime DateOfBirth = DateTime.Now;
+            int CountryID = -1;
+            byte Gendor = 0;
+
+
+            if (clsPeopleDataAccess.GetPersonInfoBySecondName(ref ID, ref NationalNo, ref FirstName,  SecondName, ref ThirdName, ref LastName,
+                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
+                ref CountryID, ref ImagePath))
+            {
+                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
+                    DateOfBirth, Gendor, Address, Phone, Email,
+                    CountryID, ImagePath);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+        public static clsPerson FindByThirdName(string ThirdName)
+        {
+            int ID = -1;
+            string NationalNo = "", FirstName = "", SecondName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
+            DateTime DateOfBirth = DateTime.Now;
+            int CountryID = -1;
+            byte Gendor = 0;
+
+
+            if (clsPeopleDataAccess.GetPersonInfoByFirstName(ref ID, ref NationalNo, FirstName, ref SecondName, ref ThirdName, ref LastName,
+                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
+                ref CountryID, ref ImagePath))
+            {
+                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
+                    DateOfBirth, Gendor, Address, Phone, Email,
+                    CountryID, ImagePath);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
+        public static clsPerson FindByFirstName(string FirstName)
+        {
+            int ID = -1;
+            string NationalNo = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
+            DateTime DateOfBirth = DateTime.Now;
+            int CountryID = -1;
+            byte Gendor = 0;
+
+
+            if (clsPeopleDataAccess.GetPersonInfoByFirstName(ref ID, ref NationalNo, FirstName, ref SecondName, ref ThirdName, ref LastName,
+                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
+                ref CountryID, ref ImagePath))
+            {
+                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
+                    DateOfBirth, Gendor, Address, Phone, Email,
+                    CountryID, ImagePath);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
         public bool Save()
         {
             switch (Mode)

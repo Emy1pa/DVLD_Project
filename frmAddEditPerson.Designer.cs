@@ -1,6 +1,6 @@
 ﻿namespace DVLD_PresentationLayer
 {
-    partial class frmAddNewPerson
+    partial class frmAddEditPerson
     {
         /// <summary>
         /// Required designer variable.
@@ -29,11 +29,13 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAddNewPerson));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAddEditPerson));
             this.lblMode = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lblPersonID = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lnkRemoveImg = new System.Windows.Forms.LinkLabel();
+            this.lnkSetImage = new System.Windows.Forms.LinkLabel();
             this.btnAddPersonClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.pictureBox11 = new System.Windows.Forms.PictureBox();
@@ -72,8 +74,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.lnkSetImage = new System.Windows.Forms.LinkLabel();
-            this.lnkRemoveImg = new System.Windows.Forms.LinkLabel();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
@@ -168,6 +168,30 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1066, 508);
             this.panel1.TabIndex = 4;
+            // 
+            // lnkRemoveImg
+            // 
+            this.lnkRemoveImg.AutoSize = true;
+            this.lnkRemoveImg.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lnkRemoveImg.Location = new System.Drawing.Point(890, 369);
+            this.lnkRemoveImg.Name = "lnkRemoveImg";
+            this.lnkRemoveImg.Size = new System.Drawing.Size(84, 25);
+            this.lnkRemoveImg.TabIndex = 40;
+            this.lnkRemoveImg.TabStop = true;
+            this.lnkRemoveImg.Text = "Remove";
+            this.lnkRemoveImg.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkRemoveImg_LinkClicked);
+            // 
+            // lnkSetImage
+            // 
+            this.lnkSetImage.AutoSize = true;
+            this.lnkSetImage.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lnkSetImage.Location = new System.Drawing.Point(880, 335);
+            this.lnkSetImage.Name = "lnkSetImage";
+            this.lnkSetImage.Size = new System.Drawing.Size(101, 25);
+            this.lnkSetImage.TabIndex = 39;
+            this.lnkSetImage.TabStop = true;
+            this.lnkSetImage.Text = "Set Image";
+            this.lnkSetImage.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkSetImage_LinkClicked);
             // 
             // btnAddPersonClose
             // 
@@ -560,35 +584,11 @@
             this.pictureBox1.TabIndex = 3;
             this.pictureBox1.TabStop = false;
             // 
-            // lnkSetImage
-            // 
-            this.lnkSetImage.AutoSize = true;
-            this.lnkSetImage.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lnkSetImage.Location = new System.Drawing.Point(880, 335);
-            this.lnkSetImage.Name = "lnkSetImage";
-            this.lnkSetImage.Size = new System.Drawing.Size(101, 25);
-            this.lnkSetImage.TabIndex = 39;
-            this.lnkSetImage.TabStop = true;
-            this.lnkSetImage.Text = "Set Image";
-            this.lnkSetImage.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkSetImage_LinkClicked);
-            // 
-            // lnkRemoveImg
-            // 
-            this.lnkRemoveImg.AutoSize = true;
-            this.lnkRemoveImg.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lnkRemoveImg.Location = new System.Drawing.Point(890, 369);
-            this.lnkRemoveImg.Name = "lnkRemoveImg";
-            this.lnkRemoveImg.Size = new System.Drawing.Size(84, 25);
-            this.lnkRemoveImg.TabIndex = 40;
-            this.lnkRemoveImg.TabStop = true;
-            this.lnkRemoveImg.Text = "Remove";
-            this.lnkRemoveImg.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkRemoveImg_LinkClicked);
-            // 
             // openFileDialog1
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
-            // frmAddNewPerson
+            // frmAddEditPerson
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -598,7 +598,7 @@
             this.Controls.Add(this.lblPersonID);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.lblMode);
-            this.Name = "frmAddNewPerson";
+            this.Name = "frmAddEditPerson";
             this.Text = "Add / Edit Person Info";
             this.Load += new System.EventHandler(this.frmAddNewPerson_Load);
             this.panel1.ResumeLayout(false);

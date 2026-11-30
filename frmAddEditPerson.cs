@@ -11,11 +11,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
+using System.IO;
 
 
 namespace DVLD_PresentationLayer
 {
-    public partial class frmAddNewPerson : Form
+    public partial class frmAddEditPerson : Form
     {
         public enum enMode { AddNew = 0, Update = 1 };
         private enMode _Mode;
@@ -23,7 +24,7 @@ namespace DVLD_PresentationLayer
         int _PersonID;
         clsPerson _Person;
 
-        public frmAddNewPerson(int PersonID)
+        public frmAddEditPerson(int PersonID)
         {
             InitializeComponent();
 
@@ -48,6 +49,17 @@ namespace DVLD_PresentationLayer
 
         }
        
+        private string _CopyImageToFolder(string SourcePath) {
+
+            string folder = @"C:\DVLD-People-Images";
+
+            Directory.CreateDirectory(folder); // Crée le dossier s'il n'existe pas
+            string newPath = folder + "\\" + Guid.NewGuid() + Path.GetExtension(SourcePath);
+
+            File.Copy(SourcePath, newPath);
+            return newPath;
+
+        }
 
         private void _LoadData()
         {
@@ -96,12 +108,15 @@ namespace DVLD_PresentationLayer
 
             txtAddress.Text = _Person.Address;
 
-            if (!string.IsNullOrEmpty(_Person.ImagePath))
+            if (!string.IsNullOrEmpty(_Person.ImagePath) && File.Exists(_Person.ImagePath))
             {
                 pctPerson.Load(_Person.ImagePath);
+            } else
+            {
+                pctPerson.Image = Resources.Male_512;
             }
+                lnkRemoveImg.Visible = (!string.IsNullOrEmpty(_Person.ImagePath) && File.Exists(_Person.ImagePath));
 
-            lnkRemoveImg.Visible = (!string.IsNullOrEmpty(_Person.ImagePath));
             //lnkRemoveImg.Visible = (_Person.ImagePath != "");
 
 
@@ -123,8 +138,6 @@ namespace DVLD_PresentationLayer
                 pctPerson.Image = Resources.Female_512;
             }
         }
-
-
 
         private void frmAddNewPerson_Load(object sender, EventArgs e)
         {
@@ -179,7 +192,8 @@ namespace DVLD_PresentationLayer
 
         private void txtNationalNo_Validating(object sender, CancelEventArgs e)
         {
-            if (clsPerson.isPersonExistByNationalNo(txtNationalNo.Text))
+            
+            if (clsPerson.isPersonExistByNationalNo(txtNationalNo.Text) && _Mode == enMode.AddNew)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtNationalNo, "National Number is used for another person.");
@@ -253,10 +267,22 @@ namespace DVLD_PresentationLayer
             _Person.Address = txtAddress.Text;
             _Person.Gendor = (byte)(rbMale.Checked ? 0 : 1);
 
-            if (pctPerson.ImageLocation != null)
-                _Person.ImagePath = pctPerson.ImageLocation;
-            else
-                _Person.ImagePath = "";
+            // l'image a changé ?
+            if (pctPerson.ImageLocation != _Person.ImagePath)
+            {
+                // supprimer l'ancienne
+                if (!string.IsNullOrEmpty(_Person.ImagePath)) { 
+                    File.Delete(_Person.ImagePath);
+                }
+                // copier la nouvelle
+                if(pctPerson.ImageLocation != null)
+                {
+                    pctPerson.ImageLocation = _CopyImageToFolder(pctPerson.ImageLocation);
+                }
+            }
+
+            _Person.ImagePath = pctPerson.ImageLocation ?? "";
+
 
             if (_Person.Save())
             {

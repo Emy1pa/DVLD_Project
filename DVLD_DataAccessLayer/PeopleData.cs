@@ -76,6 +76,346 @@ namespace DVLD_DataAccessLayer
             return isFound;
         }
 
+
+        public static bool GetPersonInfoByNationalNo(ref int PersonID, string NationalNo, ref string FirstName, ref string SecondName,
+          ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
+          ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
+          )
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE NationalNo = @NationalNo";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@NationalNo", NationalNo);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+
+                    PersonID = Convert.ToInt32(reader["PersonID"]);
+                    NationalNo = reader["NationalNo"].ToString();
+                    FirstName = reader["FirstName"].ToString();
+                    SecondName = reader["SecondName"].ToString();
+                    ThirdName = reader["ThirdName"].ToString();
+                    LastName = reader["LastName"].ToString();
+                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
+                    Gendor = Convert.ToByte(reader["Gendor"]);
+                    Address = reader["Address"].ToString();
+                    Phone = reader["Phone"].ToString();
+                    Email = reader["Email"].ToString();
+                    NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
+
+                    if (reader["ImagePath"] != DBNull.Value)
+                    {
+                        ImagePath = reader["ImagePath"].ToString();
+                    }
+                    else
+                    {
+                        ImagePath = string.Empty; // or set to a default value
+                    }
+
+                }
+                else
+                {
+                    // No record found for the given PersonID
+                    isFound = false;
+                }
+
+                reader.Close();
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving person information: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isFound;
+        }
+
+
+        public static bool GetPersonInfoByFirstName(ref int PersonID, ref string NationalNo, string FirstName, ref string SecondName,
+        ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
+        ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
+        )
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE FirstName = @FirstName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@FirstName", FirstName);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+
+                    PersonID = Convert.ToInt32(reader["PersonID"]);
+                    NationalNo = reader["NationalNo"].ToString();
+                    //FirstName = reader["FirstName"].ToString();
+                    SecondName = reader["SecondName"].ToString();
+                    ThirdName = reader["ThirdName"].ToString();
+                    LastName = reader["LastName"].ToString();
+                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
+                    Gendor = Convert.ToByte(reader["Gendor"]);
+                    Address = reader["Address"].ToString();
+                    Phone = reader["Phone"].ToString();
+                    Email = reader["Email"].ToString();
+                    NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
+
+                    if (reader["ImagePath"] != DBNull.Value)
+                    {
+                        ImagePath = reader["ImagePath"].ToString();
+                    }
+                    else
+                    {
+                        ImagePath = string.Empty; // or set to a default value
+                    }
+
+                }
+                else
+                {
+                    // No record found for the given PersonID
+                    isFound = false;
+                }
+
+                reader.Close();
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving person information: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isFound;
+        }
+
+
+        public static bool GetPersonInfoBySecondName(ref int PersonID, ref string NationalNo, ref string FirstName, string SecondName,
+       ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
+       ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
+       )
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE SecondName = @SecondName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@SecondName", SecondName);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+
+                    PersonID = Convert.ToInt32(reader["PersonID"]);
+                    NationalNo = reader["NationalNo"].ToString();
+                    FirstName = reader["FirstName"].ToString();
+                    //SecondName = reader["SecondName"].ToString();
+                    ThirdName = reader["ThirdName"].ToString();
+                    LastName = reader["LastName"].ToString();
+                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
+                    Gendor = Convert.ToByte(reader["Gendor"]);
+                    Address = reader["Address"].ToString();
+                    Phone = reader["Phone"].ToString();
+                    Email = reader["Email"].ToString();
+                    NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
+
+                    if (reader["ImagePath"] != DBNull.Value)
+                    {
+                        ImagePath = reader["ImagePath"].ToString();
+                    }
+                    else
+                    {
+                        ImagePath = string.Empty; // or set to a default value
+                    }
+
+                }
+                else
+                {
+                    // No record found for the given PersonID
+                    isFound = false;
+                }
+
+                reader.Close();
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving person information: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isFound;
+        }
+
+
+        public static bool GetPersonInfoByThirdName(ref int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
+        string ThirdName, ref string LastName, ref DateTime DateOfBirth,
+        ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
+        )
+                {
+                    bool isFound = false;
+
+                    SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+                    string query = "SELECT * FROM People WHERE ThirdName = @ThirdName";
+
+                    SqlCommand command = new SqlCommand(query, connection);
+
+                    command.Parameters.AddWithValue("@ThirdName", ThirdName);
+
+                    try
+                    {
+                        connection.Open();
+                        SqlDataReader reader = command.ExecuteReader();
+
+                        if (reader.Read())
+                        {
+                            isFound = true;
+
+                            PersonID = Convert.ToInt32(reader["PersonID"]);
+                            NationalNo = reader["NationalNo"].ToString();
+                            FirstName = reader["FirstName"].ToString();
+                            SecondName = reader["SecondName"].ToString();
+                            //ThirdName = reader["ThirdName"].ToString();
+                            LastName = reader["LastName"].ToString();
+                            DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
+                            Gendor = Convert.ToByte(reader["Gendor"]);
+                            Address = reader["Address"].ToString();
+                            Phone = reader["Phone"].ToString();
+                            Email = reader["Email"].ToString();
+                            NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
+
+                            if (reader["ImagePath"] != DBNull.Value)
+                            {
+                                ImagePath = reader["ImagePath"].ToString();
+                            }
+                            else
+                            {
+                                ImagePath = string.Empty; // or set to a default value
+                            }
+
+                        }
+                        else
+                        {
+                            // No record found for the given PersonID
+                            isFound = false;
+                        }
+
+                        reader.Close();
+
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Error retrieving person information: " + ex.Message);
+                    }
+                    finally
+                    {
+                        connection.Close();
+                    }
+                    return isFound;
+                }
+
+
+        public static bool GetPersonInfoByLastName(ref int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
+        ref string ThirdName, string LastName, ref DateTime DateOfBirth,
+        ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
+        )
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE LastName = @LastName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@LastName", LastName);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+
+                    PersonID = Convert.ToInt32(reader["PersonID"]);
+                    NationalNo = reader["NationalNo"].ToString();
+                    FirstName = reader["FirstName"].ToString();
+                    SecondName = reader["SecondName"].ToString();
+                    ThirdName = reader["ThirdName"].ToString();
+                    //LastName = reader["LastName"].ToString();
+                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
+                    Gendor = Convert.ToByte(reader["Gendor"]);
+                    Address = reader["Address"].ToString();
+                    Phone = reader["Phone"].ToString();
+                    Email = reader["Email"].ToString();
+                    NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
+
+                    if (reader["ImagePath"] != DBNull.Value)
+                    {
+                        ImagePath = reader["ImagePath"].ToString();
+                    }
+                    else
+                    {
+                        ImagePath = string.Empty; // or set to a default value
+                    }
+
+                }
+                else
+                {
+                    // No record found for the given PersonID
+                    isFound = false;
+                }
+
+                reader.Close();
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving person information: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isFound;
+        }
+
         public static int AddNewPerson(string NationalNo, string FirstName, string SecondName,
         string ThirdName, string LastName,
         DateTime DateOfBirth, byte Gendor, string Address,
@@ -315,7 +655,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error deleting person: " + ex.Message);
+                isDeleted = false;
             }
             finally
             {
