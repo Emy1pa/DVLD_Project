@@ -18,6 +18,7 @@ namespace DVLD_DataAccessLayer
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
+            
             string query = "SELECT * FROM People WHERE PersonID = @PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -141,12 +142,25 @@ namespace DVLD_DataAccessLayer
             }
             return isFound;
         }
+
+
         public static DataTable GetAllPeopleByFirstName(string FirstName)
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE FirstName LIKE @FirstName";
+            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
+                            CASE 
+	                                WHEN Gendor = 0 THEN 'Male'
+	                                WHEN Gendor = 1 THEN 'Female'	
+                            ELSE 'Unknown'
+                            END,
+                            Phone,
+                            Email, Countries.CountryName FROM People INNER JOIN Countries
+                            ON People.NationalityCountryID = Countries.CountryID
+                            WHERE FirstName LIKE @FirstName";
+
+            //string query = "SELECT * FROM People WHERE FirstName LIKE @FirstName";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@FirstName", "%" + FirstName + "%");
@@ -176,7 +190,18 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE SecondName LIKE @SecondName";
+            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
+                            CASE 
+	                                WHEN Gendor = 0 THEN 'Male'
+	                                WHEN Gendor = 1 THEN 'Female'	
+                            ELSE 'Unknown'
+                            END,
+                            Phone,
+                            Email, Countries.CountryName FROM People INNER JOIN Countries
+                            ON People.NationalityCountryID = Countries.CountryID
+                            WHERE SecondName LIKE @SecondName";
+
+            //string query = "SELECT * FROM People WHERE SecondName LIKE @SecondName";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@SecondName", "%" + SecondName + "%");
@@ -206,7 +231,18 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE ThirdName LIKE @ThirdName";
+            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
+                            CASE 
+	                                WHEN Gendor = 0 THEN 'Male'
+	                                WHEN Gendor = 1 THEN 'Female'	
+                            ELSE 'Unknown'
+                            END,
+                            Phone,
+                            Email, Countries.CountryName FROM People INNER JOIN Countries
+                            ON People.NationalityCountryID = Countries.CountryID
+                            WHERE ThirdName LIKE @ThirdName";
+
+            //string query = "SELECT * FROM People WHERE ThirdName LIKE @ThirdName";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@ThirdName", "%" + ThirdName + "%");
@@ -236,7 +272,18 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE LastName LIKE @LastName";
+            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
+                            CASE 
+	                                WHEN Gendor = 0 THEN 'Male'
+	                                WHEN Gendor = 1 THEN 'Female'	
+                            ELSE 'Unknown'
+                            END,
+                            Phone,
+                            Email, Countries.CountryName FROM People INNER JOIN Countries
+                            ON People.NationalityCountryID = Countries.CountryID
+                            WHERE LastName LIKE @LastName";
+
+            //string query = "SELECT * FROM People WHERE LastName LIKE @LastName";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@LastName", "%" + LastName + "%");
@@ -266,7 +313,18 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE Email LIKE @Email";
+            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
+                            CASE 
+	                                WHEN Gendor = 0 THEN 'Male'
+	                                WHEN Gendor = 1 THEN 'Female'	
+                            ELSE 'Unknown'
+                            END,
+                            Phone,
+                            Email, Countries.CountryName FROM People INNER JOIN Countries
+                            ON People.NationalityCountryID = Countries.CountryID
+                            WHERE Email LIKE @Email";
+
+            //string query = "SELECT * FROM People WHERE Email LIKE @Email";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@Email", "%" + Email + "%");
@@ -296,7 +354,18 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE Phone LIKE @Phone";
+            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
+                            CASE 
+	                                WHEN Gendor = 0 THEN 'Male'
+	                                WHEN Gendor = 1 THEN 'Female'	
+                            ELSE 'Unknown'
+                            END,
+                            Phone,
+                            Email, Countries.CountryName FROM People INNER JOIN Countries
+                            ON People.NationalityCountryID = Countries.CountryID
+                            WHERE Phone LIKE @Phone";
+
+            //string query = "SELECT * FROM People WHERE Phone LIKE @Phone";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@Phone", "%" + Phone + "%");
@@ -741,7 +810,6 @@ namespace DVLD_DataAccessLayer
             return isDeleted;
 
         }
-
         public static bool IsPersonExist(int PersonID)
         {
 
@@ -773,7 +841,6 @@ namespace DVLD_DataAccessLayer
 
             return isExist;
         }
-
         public static bool IsPersonExistByNationalNo(string NationalNo)
         {
 

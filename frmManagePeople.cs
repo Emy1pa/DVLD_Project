@@ -14,7 +14,6 @@ namespace DVLD_PresentationLayer
 {
     public partial class frmManagePeople : Form
     {
-        clsPerson _Person;
 
         public frmManagePeople()
         {
@@ -24,6 +23,7 @@ namespace DVLD_PresentationLayer
         private void _RefreshPeopleList()
         {
             dgvAllPeople.DataSource = clsPerson.GetAllPeople();
+            lblRecords.Text = dgvAllPeople.Rows.Count.ToString();
         }
 
         private void _GetPeopleCount()
@@ -109,82 +109,57 @@ namespace DVLD_PresentationLayer
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (comboBox1.SelectedIndex == 0)
-            {
-                txtFilter.Visible = false;
-                txtFilter.Clear();
-                _RefreshPeopleList();
-            }
+            bool isNone = comboBox1.Text == "None";
+            bool isGender = comboBox1.Text == "Gender";
 
-            else if (comboBox1.SelectedIndex == 8)
-            {
-                txtFilter.Visible = false;
-                txtFilter.Clear();
-                _RefreshPeopleList();
-                cbxGender.Visible = true;
-                cbxGender.Enabled = true;
+            txtFilter.Visible = !isNone && !isGender;
+            cbxGender.Visible = isGender;
+            cbxGender.Enabled = isGender;
+
+            txtFilter.Clear();
+            if(isGender)
                 cbxGender.SelectedIndex = 2;
+            
+            _RefreshPeopleList();
 
-            }
-            else
-            {
-                txtFilter.Visible = true;
-                txtFilter.Clear();
-                _RefreshPeopleList();
+            if(txtFilter.Visible)
                 txtFilter.Focus();
-            }
+        }
+
+        private void _ShowSinglePerson(clsPerson person)
+        {
+            if(person == null)
+                dgvAllPeople.DataSource = new List<clsPerson>();
+            else
+                dgvAllPeople.DataSource = new List<clsPerson> { person };
         }
 
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
+            if(string.IsNullOrEmpty(txtFilter.Text))
+            {
+                _RefreshPeopleList();
+                return;
+            }
 
             switch (comboBox1.SelectedIndex) {
 
                 case 1:
-                int PersonID;
-                if (int.TryParse(txtFilter.Text, out PersonID))
-                {
-                   _Person = clsPerson.Find(PersonID);
-                    dgvAllPeople.DataSource = new List<clsPerson> { _Person };
-                    }
-                    break;
+                if (int.TryParse(txtFilter.Text, out int PersonID))
+                   _ShowSinglePerson(clsPerson.Find(PersonID));
+                else
+                    _ShowSinglePerson(null);
+                break;
                 case 2:
-                    string NationalNumber = txtFilter.Text;
-                    _Person = clsPerson.FindByNationalNo(NationalNumber);
-                    dgvAllPeople.DataSource = new List<clsPerson> { _Person };
-
-                    break;
-                case 3:
-                    string FirstName = txtFilter.Text;
-                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByFirstName(FirstName);
-                    break;
-                case 4:
-                    string SecondName = txtFilter.Text;
-                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleBySecondName(SecondName);
-                    break;
-                case 5:
-                    string ThirdName = txtFilter.Text;
-                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByThirdName(ThirdName);
-                    break;
-                case 6:
-                    string LastName = txtFilter.Text;
-                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByLastName(LastName);
-                    break;
-                case 7:
-                    string NationalityCountry = txtFilter.Text;
-                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByCountry(NationalityCountry);
-                    break;
-                case 8:
-                    cbxGender_SelectedIndexChanged(sender, e);
-                    break;
-                case 9:
-                    string Phone = txtFilter.Text;
-                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByPhone(Phone);
-                    break;
-                case 10:
-                    string Email = txtFilter.Text;
-                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByEmail(Email);
-                    break;
+                    _ShowSinglePerson(clsPerson.FindByNationalNo(txtFilter.Text));
+                break;
+                case 3: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByFirstName(txtFilter.Text); break;
+                case 4: dgvAllPeople.DataSource = clsPerson.GetAllPeopleBySecondName(txtFilter.Text); break;
+                case 5: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByThirdName(txtFilter.Text); break;
+                case 6: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByLastName(txtFilter.Text); break;
+                case 7: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByCountry(txtFilter.Text); break;
+                case 9: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByPhone(txtFilter.Text); break;
+                case 10: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByEmail(txtFilter.Text); break;
 
 
             }
