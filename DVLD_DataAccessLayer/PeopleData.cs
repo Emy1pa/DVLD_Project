@@ -12,8 +12,7 @@ namespace DVLD_DataAccessLayer
     {
         public static bool GetPersonInfoByID(int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
             ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
-            ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
-            )
+            ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath)
         {
             bool isFound = false;
 
@@ -76,11 +75,10 @@ namespace DVLD_DataAccessLayer
             return isFound;
         }
 
-
         public static bool GetPersonInfoByNationalNo(ref int PersonID, string NationalNo, ref string FirstName, ref string SecondName,
           ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
-          ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
-          )
+          ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath)
+        
         {
             bool isFound = false;
 
@@ -143,226 +141,309 @@ namespace DVLD_DataAccessLayer
             }
             return isFound;
         }
-
-
-        public static bool GetPersonInfoByFirstName(ref int PersonID, ref string NationalNo, string FirstName, ref string SecondName,
-        ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
-        ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
-        )
+        public static DataTable GetAllPeopleByFirstName(string FirstName)
         {
-            bool isFound = false;
-
+            DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE FirstName = @FirstName";
+            string query = "SELECT * FROM People WHERE FirstName LIKE @FirstName";
 
             SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@FirstName", "%" + FirstName + "%");
 
-            command.Parameters.AddWithValue("@FirstName", FirstName);
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people by first name: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return dt;
+        }
+        public static DataTable GetAllPeopleBySecondName(string SecondName)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE SecondName LIKE @SecondName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@SecondName", "%" + SecondName + "%");
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people by second name: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return dt;
+        }
+        public static DataTable GetAllPeopleByThirdName(string ThirdName)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE ThirdName LIKE @ThirdName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ThirdName", "%" + ThirdName + "%");
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people by third name: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return dt;
+        }
+        public static DataTable GetAllPeopleByLastName(string LastName)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE LastName LIKE @LastName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@LastName", "%" + LastName + "%");
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people by last name: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return dt;
+        }
+        public static DataTable GetAllPeopleByEmail(string Email)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE Email LIKE @Email";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@Email", "%" + Email + "%");
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people by email: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return dt;
+        }
+        public static DataTable GetAllPeopleByPhone(string Phone)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT * FROM People WHERE Phone LIKE @Phone";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@Phone", "%" + Phone + "%");
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people by phone: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return dt;
+        }
+        public static DataTable GetAllPeopleByNationalCountry(string NationalCountry) {
+        
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
+                            CASE 
+                                    WHEN Gendor = 0 THEN 'Male'
+                                    WHEN Gendor = 1 THEN 'Female'	
+                            ELSE 'Unknown'
+                            END,
+                            Phone,
+                            Email, Countries.CountryName FROM People INNER JOIN Countries
+                            ON People.NationalityCountryID = Countries.CountryID
+                            WHERE Countries.CountryName LIKE @NationalCountry;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@NationalCountry", "%" + NationalCountry + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
 
-                if (reader.Read())
+                if (reader.HasRows)
                 {
-                    isFound = true;
-
-                    PersonID = Convert.ToInt32(reader["PersonID"]);
-                    NationalNo = reader["NationalNo"].ToString();
-                    //FirstName = reader["FirstName"].ToString();
-                    SecondName = reader["SecondName"].ToString();
-                    ThirdName = reader["ThirdName"].ToString();
-                    LastName = reader["LastName"].ToString();
-                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
-                    Gendor = Convert.ToByte(reader["Gendor"]);
-                    Address = reader["Address"].ToString();
-                    Phone = reader["Phone"].ToString();
-                    Email = reader["Email"].ToString();
-                    NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
-
-                    if (reader["ImagePath"] != DBNull.Value)
-                    {
-                        ImagePath = reader["ImagePath"].ToString();
-                    }
-                    else
-                    {
-                        ImagePath = string.Empty; // or set to a default value
-                    }
-
+                    dt.Load(reader); // Load the data from the reader into the DataTable
                 }
-                else
-                {
-                    // No record found for the given PersonID
-                    isFound = false;
-                }
-
                 reader.Close();
-
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving person information: " + ex.Message);
+                throw new Exception("Error retrieving all people by national country: " + ex.Message);
             }
             finally
             {
                 connection.Close();
             }
-            return isFound;
+
+            return dt;
         }
+        public static DataTable GetAllMalePeople()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
 
-        public static bool GetPersonInfoBySecondName(ref int PersonID, ref string NationalNo, ref string FirstName, string SecondName,
+            string query = "SELECT * FROM People WHERE Gendor = 0"; 
+
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people with gender male: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+        public static DataTable GetAllFemalePeople()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+            string query = "SELECT * FROM People WHERE Gendor = 1";
+
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all people with gender male: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+        public static bool GetPersonInfoByNationality(ref int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
        ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
-       ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
+       ref byte Gendor, ref string Address, ref string Phone, ref string Email, int NationalityCountryID, ref string ImagePath
        )
         {
             bool isFound = false;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE SecondName = @SecondName";
+            string query = "SELECT * FROM People WHERE NationalityCountryID = @NationalityCountryID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("@SecondName", SecondName);
-
-            try
-            {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    isFound = true;
-
-                    PersonID = Convert.ToInt32(reader["PersonID"]);
-                    NationalNo = reader["NationalNo"].ToString();
-                    FirstName = reader["FirstName"].ToString();
-                    //SecondName = reader["SecondName"].ToString();
-                    ThirdName = reader["ThirdName"].ToString();
-                    LastName = reader["LastName"].ToString();
-                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
-                    Gendor = Convert.ToByte(reader["Gendor"]);
-                    Address = reader["Address"].ToString();
-                    Phone = reader["Phone"].ToString();
-                    Email = reader["Email"].ToString();
-                    NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
-
-                    if (reader["ImagePath"] != DBNull.Value)
-                    {
-                        ImagePath = reader["ImagePath"].ToString();
-                    }
-                    else
-                    {
-                        ImagePath = string.Empty; // or set to a default value
-                    }
-
-                }
-                else
-                {
-                    // No record found for the given PersonID
-                    isFound = false;
-                }
-
-                reader.Close();
-
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error retrieving person information: " + ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-            }
-            return isFound;
-        }
-
-
-        public static bool GetPersonInfoByThirdName(ref int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
-        string ThirdName, ref string LastName, ref DateTime DateOfBirth,
-        ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
-        )
-                {
-                    bool isFound = false;
-
-                    SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-                    string query = "SELECT * FROM People WHERE ThirdName = @ThirdName";
-
-                    SqlCommand command = new SqlCommand(query, connection);
-
-                    command.Parameters.AddWithValue("@ThirdName", ThirdName);
-
-                    try
-                    {
-                        connection.Open();
-                        SqlDataReader reader = command.ExecuteReader();
-
-                        if (reader.Read())
-                        {
-                            isFound = true;
-
-                            PersonID = Convert.ToInt32(reader["PersonID"]);
-                            NationalNo = reader["NationalNo"].ToString();
-                            FirstName = reader["FirstName"].ToString();
-                            SecondName = reader["SecondName"].ToString();
-                            //ThirdName = reader["ThirdName"].ToString();
-                            LastName = reader["LastName"].ToString();
-                            DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
-                            Gendor = Convert.ToByte(reader["Gendor"]);
-                            Address = reader["Address"].ToString();
-                            Phone = reader["Phone"].ToString();
-                            Email = reader["Email"].ToString();
-                            NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
-
-                            if (reader["ImagePath"] != DBNull.Value)
-                            {
-                                ImagePath = reader["ImagePath"].ToString();
-                            }
-                            else
-                            {
-                                ImagePath = string.Empty; // or set to a default value
-                            }
-
-                        }
-                        else
-                        {
-                            // No record found for the given PersonID
-                            isFound = false;
-                        }
-
-                        reader.Close();
-
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new Exception("Error retrieving person information: " + ex.Message);
-                    }
-                    finally
-                    {
-                        connection.Close();
-                    }
-                    return isFound;
-                }
-
-
-        public static bool GetPersonInfoByLastName(ref int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
-        ref string ThirdName, string LastName, ref DateTime DateOfBirth,
-        ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath
-        )
-        {
-            bool isFound = false;
-
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM People WHERE LastName = @LastName";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@LastName", LastName);
+            command.Parameters.AddWithValue("@NationalityCountryID", NationalityCountryID);
 
             try
             {
@@ -378,13 +459,13 @@ namespace DVLD_DataAccessLayer
                     FirstName = reader["FirstName"].ToString();
                     SecondName = reader["SecondName"].ToString();
                     ThirdName = reader["ThirdName"].ToString();
-                    //LastName = reader["LastName"].ToString();
+                    LastName = reader["LastName"].ToString();
                     DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
                     Gendor = Convert.ToByte(reader["Gendor"]);
                     Address = reader["Address"].ToString();
                     Phone = reader["Phone"].ToString();
                     Email = reader["Email"].ToString();
-                    NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
+                    //NationalityCountryID = Convert.ToInt32(reader["NationalityCountryID"]);
 
                     if (reader["ImagePath"] != DBNull.Value)
                     {
@@ -561,7 +642,6 @@ namespace DVLD_DataAccessLayer
 
         }
 
-
         public static DataTable GetAllPeopleInfo()
         {
             DataTable dt = new DataTable();
@@ -604,7 +684,6 @@ namespace DVLD_DataAccessLayer
             return dt;
 
         }
-
         public static int GetPeopleCount()
         {
             int count = 0;
@@ -634,8 +713,6 @@ namespace DVLD_DataAccessLayer
             return count;
 
         }
-
-
         public static bool DeletePerson(int PersonID)
         {
             bool isDeleted = false;

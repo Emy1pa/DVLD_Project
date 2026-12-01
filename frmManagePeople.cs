@@ -115,6 +115,17 @@ namespace DVLD_PresentationLayer
                 txtFilter.Clear();
                 _RefreshPeopleList();
             }
+
+            else if (comboBox1.SelectedIndex == 8)
+            {
+                txtFilter.Visible = false;
+                txtFilter.Clear();
+                _RefreshPeopleList();
+                cbxGender.Visible = true;
+                cbxGender.Enabled = true;
+                cbxGender.SelectedIndex = 2;
+
+            }
             else
             {
                 txtFilter.Visible = true;
@@ -134,31 +145,73 @@ namespace DVLD_PresentationLayer
                 if (int.TryParse(txtFilter.Text, out PersonID))
                 {
                    _Person = clsPerson.Find(PersonID);
-
-                }
-                break;
+                    dgvAllPeople.DataSource = new List<clsPerson> { _Person };
+                    }
+                    break;
                 case 2:
                     string NationalNumber = txtFilter.Text;
-                    
-                        _Person = clsPerson.FindByNationalNo(NationalNumber);
-                        break;
+                    _Person = clsPerson.FindByNationalNo(NationalNumber);
+                    dgvAllPeople.DataSource = new List<clsPerson> { _Person };
+
+                    break;
+                case 3:
+                    string FirstName = txtFilter.Text;
+                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByFirstName(FirstName);
+                    break;
+                case 4:
+                    string SecondName = txtFilter.Text;
+                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleBySecondName(SecondName);
+                    break;
+                case 5:
+                    string ThirdName = txtFilter.Text;
+                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByThirdName(ThirdName);
+                    break;
+                case 6:
+                    string LastName = txtFilter.Text;
+                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByLastName(LastName);
+                    break;
+                case 7:
+                    string NationalityCountry = txtFilter.Text;
+                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByCountry(NationalityCountry);
+                    break;
+                case 8:
+                    cbxGender_SelectedIndexChanged(sender, e);
+                    break;
+                case 9:
+                    string Phone = txtFilter.Text;
+                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByPhone(Phone);
+                    break;
+                case 10:
+                    string Email = txtFilter.Text;
+                    dgvAllPeople.DataSource = clsPerson.GetAllPeopleByEmail(Email);
+                    break;
 
 
             }
 
-            if (_Person != null)
+            
+         
+            //{
+            //    dgvAllPeople.DataSource = new List<clsPerson>();
+            //    // _RefreshPeopleList();
+            //}
+
+
+
+        }
+
+        private void cbxGender_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if(cbxGender.SelectedIndex == 2)
             {
-
-                dgvAllPeople.DataSource = new List<clsPerson> { _Person };
-            }
-            else
+                _RefreshPeopleList();
+            } else if (cbxGender.SelectedIndex == 0)
             {
-                dgvAllPeople.DataSource = new List <clsPerson>();
-               // _RefreshPeopleList();
+                dgvAllPeople.DataSource = clsPerson.GetAllMalePeople();
+            } else if (cbxGender.SelectedIndex == 1)
+            {
+                dgvAllPeople.DataSource = clsPerson.GetAllFemalePeople();
             }
-
-
-
         }
     }
 }

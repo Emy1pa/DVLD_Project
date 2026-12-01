@@ -81,7 +81,6 @@ namespace DVLD_BusinessLayer
                 this.DateOfBirth, this.Gendor, this.Address, this.Phone, this.Email,
                 this.NationalityCountryID, this.ImagePath);
         }
-
         public static clsPerson Find(int ID)
         {
             string NationalNo = "", FirstName = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
@@ -103,7 +102,6 @@ namespace DVLD_BusinessLayer
                 return null;
             }
         }
-
         public static clsPerson FindByNationalNo(string NationalNo)
         {
             int ID = -1;
@@ -126,102 +124,6 @@ namespace DVLD_BusinessLayer
                 return null;
             }
         }
-
-        public static clsPerson FindByFirstName(string FirstName)
-        {
-            int ID = -1;
-            string NationalNo = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
-            DateTime DateOfBirth = DateTime.Now;
-            int CountryID = -1;
-            byte Gendor = 0;
-
-
-            if (clsPeopleDataAccess.GetPersonInfoByFirstName(ref ID, ref NationalNo, FirstName, ref SecondName, ref ThirdName, ref LastName,
-                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
-                ref CountryID, ref ImagePath))
-            {
-                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
-                    DateOfBirth, Gendor, Address, Phone, Email,
-                    CountryID, ImagePath);
-            }
-            else
-            {
-                return null;
-            }
-        }
-
-        public static clsPerson FindBySecondName(string SecondName)
-        {
-            int ID = -1;
-            string NationalNo = "", FirstName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
-            DateTime DateOfBirth = DateTime.Now;
-            int CountryID = -1;
-            byte Gendor = 0;
-
-
-            if (clsPeopleDataAccess.GetPersonInfoBySecondName(ref ID, ref NationalNo, ref FirstName,  SecondName, ref ThirdName, ref LastName,
-                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
-                ref CountryID, ref ImagePath))
-            {
-                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
-                    DateOfBirth, Gendor, Address, Phone, Email,
-                    CountryID, ImagePath);
-            }
-            else
-            {
-                return null;
-            }
-        }
-
-
-        public static clsPerson FindByThirdName(string ThirdName)
-        {
-            int ID = -1;
-            string NationalNo = "", FirstName = "", SecondName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
-            DateTime DateOfBirth = DateTime.Now;
-            int CountryID = -1;
-            byte Gendor = 0;
-
-
-            if (clsPeopleDataAccess.GetPersonInfoByFirstName(ref ID, ref NationalNo, FirstName, ref SecondName, ref ThirdName, ref LastName,
-                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
-                ref CountryID, ref ImagePath))
-            {
-                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
-                    DateOfBirth, Gendor, Address, Phone, Email,
-                    CountryID, ImagePath);
-            }
-            else
-            {
-                return null;
-            }
-        }
-
-
-        public static clsPerson FindByFirstName(string FirstName)
-        {
-            int ID = -1;
-            string NationalNo = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
-            DateTime DateOfBirth = DateTime.Now;
-            int CountryID = -1;
-            byte Gendor = 0;
-
-
-            if (clsPeopleDataAccess.GetPersonInfoByFirstName(ref ID, ref NationalNo, FirstName, ref SecondName, ref ThirdName, ref LastName,
-                ref DateOfBirth, ref Gendor, ref Address, ref Phone, ref Email,
-                ref CountryID, ref ImagePath))
-            {
-                return new clsPerson(ID, NationalNo, FirstName, SecondName, ThirdName, LastName,
-                    DateOfBirth, Gendor, Address, Phone, Email,
-                    CountryID, ImagePath);
-            }
-            else
-            {
-                return null;
-            }
-        }
-
-
         public bool Save()
         {
             switch (Mode)
@@ -244,13 +146,46 @@ namespace DVLD_BusinessLayer
             return false;
 
         }
-
-
         public static DataTable GetAllPeople()
         {
              return clsPeopleDataAccess.GetAllPeopleInfo();
         }
-
+        public static DataTable GetAllPeopleByFirstName(string FirstName)
+        {
+            return clsPeopleDataAccess.GetAllPeopleByFirstName(FirstName);
+        }
+        public static DataTable GetAllPeopleBySecondName(string SecondName)
+        {
+            return clsPeopleDataAccess.GetAllPeopleBySecondName(SecondName);
+        }
+        public static DataTable GetAllPeopleByThirdName(string ThirdName)
+        {
+            return clsPeopleDataAccess.GetAllPeopleByThirdName(ThirdName);
+        }
+        public static DataTable GetAllPeopleByLastName(string LastName)
+        {
+            return clsPeopleDataAccess.GetAllPeopleByLastName(LastName);
+        }
+        public static DataTable GetAllPeopleByEmail(string Email)
+        {
+            return clsPeopleDataAccess.GetAllPeopleByEmail(Email);
+        }
+        public static DataTable GetAllPeopleByPhone(string Phone)
+        {
+            return clsPeopleDataAccess.GetAllPeopleByPhone(Phone);
+        }
+        public static DataTable GetAllMalePeople()
+        {
+            return clsPeopleDataAccess.GetAllMalePeople();
+        }
+        public static DataTable GetAllPeopleByCountry(string NationalCountry)
+        {
+            return clsPeopleDataAccess.GetAllPeopleByNationalCountry(NationalCountry);
+        }
+        public static DataTable GetAllFemalePeople()
+        {
+            return clsPeopleDataAccess.GetAllFemalePeople();
+        }
         public static bool DeletePerson(int ID)
         {
             return clsPeopleDataAccess.DeletePerson(ID);
