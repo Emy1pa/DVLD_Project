@@ -10,6 +10,24 @@ namespace DVLD_DataAccessLayer
 {
     public class clsPeopleDataAccess
     {
+
+        private const string _PeopleListQuery = @"
+                SELECT People.PersonID, People.NationalNo, People.FirstName, People.SecondName,
+                People.ThirdName, People.LastName, People.DateOfBirth,
+                Gender = CASE WHEN People.Gendor = 0 THEN 'Male'
+                         WHEN People.Gendor = 1 THEN 'Female'
+                         ELSE 'Unknown' END,
+                People.Phone, People.Email, Countries.CountryName
+                FROM People
+                LEFT JOIN Countries ON People.NationalityCountryID = Countries.CountryID";
+        private static string _EscapeLike(string value)
+        {
+            return value
+                .Replace("[", "[[]")   // ⚠️ toujours en PREMIER
+                .Replace("%", "[%]")
+                .Replace("_", "[_]");
+        }
+
         public static bool GetPersonInfoByID(int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
             ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
             ref byte Gendor, ref string Address, ref string Phone, ref string Email, ref int NationalityCountryID, ref string ImagePath)
@@ -67,7 +85,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving person information: " + ex.Message);
+                throw new Exception("Error retrieving person information: ", ex);
             }
             finally
             {
@@ -134,7 +152,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving person information: " + ex.Message);
+                throw new Exception("Error retrieving person information: ", ex);
             }
             finally
             {
@@ -149,35 +167,23 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-	                                WHEN Gendor = 0 THEN 'Male'
-	                                WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            WHERE FirstName LIKE @FirstName";
-
-            //string query = "SELECT * FROM People WHERE FirstName LIKE @FirstName";
-
+            string query = _PeopleListQuery + " WHERE FirstName LIKE @FirstName";
+            
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@FirstName", "%" + FirstName + "%");
+            command.Parameters.AddWithValue("@FirstName", "%" + _EscapeLike(FirstName) + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
+               
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people by first name: " + ex.Message);
+                throw new Exception("Error retrieving all people by first name: ", ex);
             }
             finally
             {
@@ -190,35 +196,25 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-	                                WHEN Gendor = 0 THEN 'Male'
-	                                WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            WHERE SecondName LIKE @SecondName";
+            string query = _PeopleListQuery + " WHERE SecondName LIKE @SecondName";
 
             //string query = "SELECT * FROM People WHERE SecondName LIKE @SecondName";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@SecondName", "%" + SecondName + "%");
+            command.Parameters.AddWithValue("@SecondName", "%" + _EscapeLike(SecondName) + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
+               
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people by second name: " + ex.Message);
+                throw new Exception("Error retrieving all people by second name: ", ex);
             }
             finally
             {
@@ -231,35 +227,24 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-	                                WHEN Gendor = 0 THEN 'Male'
-	                                WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            WHERE ThirdName LIKE @ThirdName";
 
-            //string query = "SELECT * FROM People WHERE ThirdName LIKE @ThirdName";
+            string query = _PeopleListQuery + " WHERE ThirdName LIKE @ThirdName";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@ThirdName", "%" + ThirdName + "%");
+            command.Parameters.AddWithValue("@ThirdName", "%" + _EscapeLike(ThirdName) + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
+                
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people by third name: " + ex.Message);
+                throw new Exception("Error retrieving all people by third name: ", ex);
             }
             finally
             {
@@ -272,35 +257,24 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-	                                WHEN Gendor = 0 THEN 'Male'
-	                                WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            WHERE LastName LIKE @LastName";
+            string query = _PeopleListQuery + " WHERE LastName LIKE @LastName";
 
-            //string query = "SELECT * FROM People WHERE LastName LIKE @LastName";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@LastName", "%" + LastName + "%");
+            command.Parameters.AddWithValue("@LastName", "%" + _EscapeLike(LastName) + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
+                
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people by last name: " + ex.Message);
+                throw new Exception("Error retrieving all people by last name: ", ex);
             }
             finally
             {
@@ -313,35 +287,23 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-	                                WHEN Gendor = 0 THEN 'Male'
-	                                WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            WHERE Email LIKE @Email";
-
-            //string query = "SELECT * FROM People WHERE Email LIKE @Email";
+            string query = _PeopleListQuery + " WHERE Email LIKE @Email";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@Email", "%" + Email + "%");
+            command.Parameters.AddWithValue("@Email", "%" + _EscapeLike(Email) + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
+                
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people by email: " + ex.Message);
+                throw new Exception("Error retrieving all people by email: ", ex);
             }
             finally
             {
@@ -354,35 +316,23 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-	                                WHEN Gendor = 0 THEN 'Male'
-	                                WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            WHERE Phone LIKE @Phone";
-
-            //string query = "SELECT * FROM People WHERE Phone LIKE @Phone";
+            string query = _PeopleListQuery + " WHERE Phone LIKE @Phone ";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@Phone", "%" + Phone + "%");
+            command.Parameters.AddWithValue("@Phone", "%" + _EscapeLike(Phone)   + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
+                
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people by phone: " + ex.Message);
+                throw new Exception("Error retrieving all people by phone: ", ex);
             }
             finally
             {
@@ -395,34 +345,23 @@ namespace DVLD_DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-                                    WHEN Gendor = 0 THEN 'Male'
-                                    WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            WHERE Countries.CountryName LIKE @NationalCountry;";
+            string query = _PeopleListQuery + " WHERE Countries.CountryName LIKE @NationalCountry";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@NationalCountry", "%" + NationalCountry + "%");
+            command.Parameters.AddWithValue("@NationalCountry", "%" + _EscapeLike(NationalCountry) + "%");
 
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.HasRows)
-                {
-                    dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+               
+                dt.Load(reader); // Load the data from the reader into the DataTable
+             
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people by national country: " + ex.Message);
+                throw new Exception("Error retrieving all people by national country: ", ex);
             }
             finally
             {
@@ -437,8 +376,8 @@ namespace DVLD_DataAccessLayer
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
 
-            string query = "SELECT * FROM People WHERE Gendor = 0"; 
 
+            string query = _PeopleListQuery + " WHERE Gendor = 0";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -447,15 +386,14 @@ namespace DVLD_DataAccessLayer
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
 
-                if (reader.HasRows)
-                {
+                
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people with gender male: " + ex.Message);
+                throw new Exception("Error retrieving all people with gender male: ", ex);
             }
             finally
             {
@@ -471,8 +409,8 @@ namespace DVLD_DataAccessLayer
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
 
-            string query = "SELECT * FROM People WHERE Gendor = 1";
 
+            string query = _PeopleListQuery + " WHERE Gendor = 1";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -481,15 +419,14 @@ namespace DVLD_DataAccessLayer
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
 
-                if (reader.HasRows)
-                {
+               
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+                
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people with gender male: " + ex.Message);
+                throw new Exception("Error retrieving all people with gender Female: ", ex);
             }
             finally
             {
@@ -499,6 +436,76 @@ namespace DVLD_DataAccessLayer
             return dt;
 
         }
+
+        public static DataTable GetPersonByNationalNO(string NationalNo)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = _PeopleListQuery + " WHERE NationalNo = @NationalNo";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@NationalNo", NationalNo);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+               
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving person with national number ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+
+        public static DataTable GetPersonByID(int PersonID)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+            string query = _PeopleListQuery + " WHERE PersonID = @PersonID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@PersonID", PersonID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+               
+                    dt.Load(reader); // Load the data from the reader into the DataTable
+                
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving person with ID " + PersonID + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+
         public static bool GetPersonInfoByNationality(ref int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
        ref string ThirdName, ref string LastName, ref DateTime DateOfBirth,
        ref byte Gendor, ref string Address, ref string Phone, ref string Email, int NationalityCountryID, ref string ImagePath
@@ -509,6 +516,8 @@ namespace DVLD_DataAccessLayer
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = "SELECT * FROM People WHERE NationalityCountryID = @NationalityCountryID";
+
+
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -557,7 +566,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving person information: " + ex.Message);
+                throw new Exception("Error retrieving person information: ", ex);
             }
             finally
             {
@@ -623,7 +632,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error adding new person: " + ex.Message);
+                throw new Exception("Error adding new person: ", ex);
             }
             finally
             {
@@ -695,7 +704,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error updating person: " + ex.Message);
+                throw new Exception("Error updating person: ", ex);
             }
             finally
             {
@@ -718,15 +727,7 @@ namespace DVLD_DataAccessLayer
 
             //string query = "SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gendor, Address, Phone, Email, NationalityCountryID, ImagePath FROM People";
 
-            string query = @"SELECT PersonID, NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender = 
-                            CASE 
-	                                WHEN Gendor = 0 THEN 'Male'
-	                                WHEN Gendor = 1 THEN 'Female'	
-                            ELSE 'Unknown'
-                            END,
-                            Phone,
-                            Email, Countries.CountryName FROM People INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID;";
+            string query = _PeopleListQuery;
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -735,15 +736,14 @@ namespace DVLD_DataAccessLayer
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
 
-                if (reader.HasRows)
-                {
+                
                     dt.Load(reader); // Load the data from the reader into the DataTable
-                }
+               
                 reader.Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people information: " + ex.Message);
+                throw new Exception("Error retrieving all people information: ", ex);
             }
             finally
             {
@@ -772,7 +772,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all people information: " + ex.Message);
+                throw new Exception("Error retrieving all people information: ", ex);
             }
             finally
             {
@@ -799,9 +799,12 @@ namespace DVLD_DataAccessLayer
                 rowsAffected = command.ExecuteNonQuery();
                 isDeleted = rowsAffected > 0;
             }
-            catch (Exception ex)
+            catch (SqlException ex) 
             {
-                isDeleted = false;
+                if (ex.Number == 547)
+                    isDeleted = false;
+                else
+                    throw new Exception("Error deleting person: ", ex);
             }
             finally
             {
@@ -832,7 +835,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error checking if person exists: " + ex.Message);
+                throw new Exception("Error checking if person exists: ", ex);
             }
             finally
             {
@@ -863,7 +866,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error checking if national number exists: " + ex.Message);
+                throw new Exception("Error checking if national number exists: " ,ex);
             }
             finally
             {

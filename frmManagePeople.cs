@@ -145,14 +145,16 @@ namespace DVLD_PresentationLayer
             switch (comboBox1.SelectedIndex) {
 
                 case 1:
-                if (int.TryParse(txtFilter.Text, out int PersonID))
-                   _ShowSinglePerson(clsPerson.Find(PersonID));
-                else
-                    _ShowSinglePerson(null);
-                break;
+                    dgvAllPeople.DataSource = clsPerson.GetPersonByID(int.TryParse(txtFilter.Text, out int PersonID) ? PersonID : -1);
+                    //if (int.TryParse(txtFilter.Text, out int PersonID))
+                    //   _ShowSinglePerson(clsPerson.Find(PersonID));
+                    //else
+                    //    _ShowSinglePerson(null);
+                    break;
                 case 2:
-                    _ShowSinglePerson(clsPerson.FindByNationalNo(txtFilter.Text));
-                break;
+                    dgvAllPeople.DataSource = clsPerson.GetPersonBy_NationaLNO(txtFilter.Text);
+                    //_ShowSinglePerson(clsPerson.FindByNationalNo(txtFilter.Text));
+                    break;
                 case 3: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByFirstName(txtFilter.Text); break;
                 case 4: dgvAllPeople.DataSource = clsPerson.GetAllPeopleBySecondName(txtFilter.Text); break;
                 case 5: dgvAllPeople.DataSource = clsPerson.GetAllPeopleByThirdName(txtFilter.Text); break;
@@ -186,6 +188,14 @@ namespace DVLD_PresentationLayer
             } else if (cbxGender.SelectedIndex == 1)
             {
                 dgvAllPeople.DataSource = clsPerson.GetAllFemalePeople();
+            }
+        }
+
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            if (dgvAllPeople.CurrentRow == null)
+            {
+                e.Cancel = true;
             }
         }
     }

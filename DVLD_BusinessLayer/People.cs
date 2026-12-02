@@ -146,6 +146,15 @@ namespace DVLD_BusinessLayer
             return false;
 
         }
+
+        public static DataTable GetPersonBy_NationaLNO(string NationalNo)
+        {
+            return clsPeopleDataAccess.GetPersonByNationalNO(NationalNo);
+        }
+        public static DataTable GetPersonByID(int ID)
+        {
+            return clsPeopleDataAccess.GetPersonByID(ID);
+        }
         public static DataTable GetAllPeople()
         {
              return clsPeopleDataAccess.GetAllPeopleInfo();
@@ -190,17 +199,14 @@ namespace DVLD_BusinessLayer
         {
             return clsPeopleDataAccess.DeletePerson(ID);
         }
-
         public static bool isPersonExist(int ID) { 
 
             return clsPeopleDataAccess.IsPersonExist(ID);
         }
-
         public static bool isPersonExistByNationalNo(string NationalNo) {
 
             return clsPeopleDataAccess.IsPersonExistByNationalNo(NationalNo);
         }
-
         public static int GetALLPeopleCount()
         {
             return clsPeopleDataAccess.GetPeopleCount();
