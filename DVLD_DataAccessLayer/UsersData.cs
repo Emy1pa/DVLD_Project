@@ -12,7 +12,7 @@ namespace DVLD_DataAccessLayer
     {
         private const string _UsersListQuery = @"SELECT UserID, Users.PersonID, FullName = People.FirstName + ' ' + People.SecondName
                            + ' ' + ISNULL(People.ThirdName + ' ', '') + People.LastName, UserName, IsActive FROM Users
-                           INNER JOIN People ON People.PersonID = Users.PersonID;";
+                           INNER JOIN People ON People.PersonID = Users.PersonID";
         private static string _EscapeLike(string value)
         {
             return value
@@ -114,14 +114,13 @@ namespace DVLD_DataAccessLayer
             return dt;
 
         }
-
         public static DataTable GetUserByPersonID(int PersonID)
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
 
-            string query = _UsersListQuery + " WHERE PersonID = @PersonID";
+            string query = _UsersListQuery + " WHERE Users.PersonID = @PersonID";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@PersonID", PersonID);
@@ -154,10 +153,10 @@ namespace DVLD_DataAccessLayer
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
 
-            string query = _UsersListQuery + " WHERE UserName = @UserName";
+            string query = _UsersListQuery + " WHERE UserName LIKE @UserName";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@UserName", UserName);
+            command.Parameters.AddWithValue("@UserName", "%" + _EscapeLike(UserName) + "%");
 
             try
             {
@@ -187,7 +186,9 @@ namespace DVLD_DataAccessLayer
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
 
-            string query = _UsersListQuery + " WHERE FullName LIKE @FullName";
+            string query = _UsersListQuery + @" WHERE People.FirstName + ' ' + People.SecondName
+                           + ' ' + ISNULL(People.ThirdName + ' ', '') + People.LastName LIKE @FullName";
+
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@FullName", "%" + _EscapeLike(FullName) + "%");

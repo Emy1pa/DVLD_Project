@@ -34,7 +34,7 @@
             this.contextMenuUserStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.cbxFilterUser = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.txtFilter = new System.Windows.Forms.TextBox();
+            this.txtUserFilter = new System.Windows.Forms.TextBox();
             this.lblUserRecords = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.dgvAllUsers = new System.Windows.Forms.DataGridView();
@@ -87,6 +87,7 @@
             this.cbxFilterUser.Name = "cbxFilterUser";
             this.cbxFilterUser.Size = new System.Drawing.Size(270, 33);
             this.cbxFilterUser.TabIndex = 16;
+            this.cbxFilterUser.SelectedIndexChanged += new System.EventHandler(this.cbxFilterUser_SelectedIndexChanged);
             // 
             // label2
             // 
@@ -98,15 +99,16 @@
             this.label2.TabIndex = 15;
             this.label2.Text = "Filter By:";
             // 
-            // txtFilter
+            // txtUserFilter
             // 
-            this.txtFilter.Location = new System.Drawing.Point(422, 307);
-            this.txtFilter.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.txtFilter.Multiline = true;
-            this.txtFilter.Name = "txtFilter";
-            this.txtFilter.Size = new System.Drawing.Size(270, 35);
-            this.txtFilter.TabIndex = 17;
-            this.txtFilter.Visible = false;
+            this.txtUserFilter.Location = new System.Drawing.Point(422, 307);
+            this.txtUserFilter.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtUserFilter.Multiline = true;
+            this.txtUserFilter.Name = "txtUserFilter";
+            this.txtUserFilter.Size = new System.Drawing.Size(270, 35);
+            this.txtUserFilter.TabIndex = 17;
+            this.txtUserFilter.Visible = false;
+            this.txtUserFilter.TextChanged += new System.EventHandler(this.txtUserFilter_TextChanged);
             // 
             // lblUserRecords
             // 
@@ -154,11 +156,12 @@
             "None",
             "Active",
             "Not Active"});
-            this.cbxActiveUsers.Location = new System.Drawing.Point(422, 310);
+            this.cbxActiveUsers.Location = new System.Drawing.Point(424, 309);
             this.cbxActiveUsers.Name = "cbxActiveUsers";
             this.cbxActiveUsers.Size = new System.Drawing.Size(270, 33);
             this.cbxActiveUsers.TabIndex = 20;
             this.cbxActiveUsers.Visible = false;
+            this.cbxActiveUsers.SelectedIndexChanged += new System.EventHandler(this.cbxActiveUsers_SelectedIndexChanged);
             // 
             // frmManageUsers
             // 
@@ -168,7 +171,7 @@
             this.Controls.Add(this.cbxActiveUsers);
             this.Controls.Add(this.lblUserRecords);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.txtFilter);
+            this.Controls.Add(this.txtUserFilter);
             this.Controls.Add(this.cbxFilterUser);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.dgvAllUsers);
@@ -192,7 +195,7 @@
         private System.Windows.Forms.ContextMenuStrip contextMenuUserStrip;
         private System.Windows.Forms.ComboBox cbxFilterUser;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox txtFilter;
+        private System.Windows.Forms.TextBox txtUserFilter;
         private System.Windows.Forms.Label lblUserRecords;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridView dgvAllUsers;
