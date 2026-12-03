@@ -22,5 +22,11 @@ namespace DVLD_PresentationLayer
             Form frmManagePeople = new frmManagePeople();
             frmManagePeople.ShowDialog();
         }
+
+        private void usersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frmManageUsers = new frmManageUsers();
+            frmManageUsers.ShowDialog();
+        }
     }
 }
