@@ -13,7 +13,7 @@ namespace DVLD_BusinessLayer
     public class clsUser
     {
         public enum enMode { AddNew = 0, Update = 1 };
-        enMode Mode = enMode.AddNew;
+        public enMode Mode = enMode.AddNew;
 
         public int UserID { set; get; }
         public int PersonID { set; get; }
@@ -75,5 +75,10 @@ namespace DVLD_BusinessLayer
             return clsUsersData.GetAllInActiveUsers();
         }
 
+       
+        public static bool IsUserExistForPersonID(int PersonID)
+        {
+            return clsUsersData.IsUserExistForPersonID(PersonID);
+        }
     }
 }

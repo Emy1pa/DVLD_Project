@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace DVLD_PresentationLayer
 {
@@ -57,13 +56,6 @@ namespace DVLD_PresentationLayer
                 txtUserFilter.Focus();
         }
 
-        private void _ShowSingleUser(clsUser user)
-        {
-            if (user == null)
-                dgvAllUsers.DataSource = new List<clsUser>();
-            else
-                dgvAllUsers.DataSource = new List<clsUser> { user };
-        }
 
         private void txtUserFilter_TextChanged(object sender, EventArgs e)
         {
@@ -72,6 +64,7 @@ namespace DVLD_PresentationLayer
                 _RefreshUsersList();
                 return;
             }
+
 
             switch (cbxFilterUser.SelectedIndex)
             {
@@ -110,6 +103,35 @@ namespace DVLD_PresentationLayer
                 lblUserRecords.Text = dgvAllUsers.Rows.Count.ToString();
 
             }
+        }
+
+        private void contextMenuUserStrip_Opening(object sender, CancelEventArgs e)
+        {
+            if (dgvAllUsers.CurrentRow == null)
+            {
+                e.Cancel = true;
+            }
+        }
+
+        private void btnManagePeopleClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+       
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            Form frmCreateNewUser = new frmAddEditUser();
+            frmCreateNewUser.ShowDialog();
+            _RefreshUsersList();
+        }
+
+        private void txtUserFilter_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if ((cbxFilterUser.SelectedIndex == 1 || cbxFilterUser.SelectedIndex == 3)
+             && !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+                e.Handled = true;
         }
     }
 }

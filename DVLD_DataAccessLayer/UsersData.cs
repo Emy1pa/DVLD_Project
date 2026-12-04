@@ -223,7 +223,7 @@ namespace DVLD_DataAccessLayer
 
 
 
-            string query = _UsersListQuery + " WHERE IsActive IS NOT NULL";
+            string query = _UsersListQuery + " WHERE IsActive = 1";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -256,7 +256,7 @@ namespace DVLD_DataAccessLayer
 
 
 
-            string query = _UsersListQuery + " WHERE IsActive IS NULL";
+            string query = _UsersListQuery + " WHERE IsActive = 0";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -283,6 +283,31 @@ namespace DVLD_DataAccessLayer
 
         }
 
+        public static bool IsUserExistForPersonID(int PersonID)
+        {
+            bool exists = false;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "SELECT COUNT(*) FROM Users WHERE PersonID = @PersonID";
 
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@PersonID", PersonID);
+
+            try
+            {
+                connection.Open();
+                object result = command.ExecuteScalar();
+                int count = (result != null) ? Convert.ToInt32(result) : 0;
+                exists = count > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error checking if user exists for PersonID " + PersonID + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return exists;
+        }
     }
 }

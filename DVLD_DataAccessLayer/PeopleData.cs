@@ -436,7 +436,6 @@ namespace DVLD_DataAccessLayer
             return dt;
 
         }
-
         public static DataTable GetPersonByNationalNO(string NationalNo)
         {
             DataTable dt = new DataTable();
@@ -469,8 +468,6 @@ namespace DVLD_DataAccessLayer
             return dt;
 
         }
-
-
         public static DataTable GetPersonByID(int PersonID)
         {
             DataTable dt = new DataTable();
