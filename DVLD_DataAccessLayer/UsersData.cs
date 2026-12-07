@@ -396,6 +396,36 @@ namespace DVLD_DataAccessLayer
 
         }
 
+        public static bool DeleteUser(int UserID)
+        {
+            bool isDeleted = false;
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "DELETE FROM Users WHERE UserID = @UserID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@UserID", UserID);
+
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+                isDeleted = rowsAffected > 0;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547)
+                    isDeleted = false;
+                else
+                    throw new Exception("Error deleting user: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isDeleted;
+        }
         public static bool IsUserNameExist(string UserName)
         {
             bool exists = false;

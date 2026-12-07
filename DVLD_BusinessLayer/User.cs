@@ -136,6 +136,11 @@ namespace DVLD_BusinessLayer
             }
         }
 
+        public static bool DeleteUser(int UserID)
+        {
+            return clsUsersData.DeleteUser(UserID);
+        }
+
         public static bool FindUserByUserName(string UserName)
         {
             return clsUsersData.IsUserNameExist(UserName);

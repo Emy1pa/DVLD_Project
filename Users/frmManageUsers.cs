@@ -141,7 +141,7 @@ namespace DVLD_PresentationLayer
 
         private void addNewUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            pictureBox1_Click(sender, e);
         }
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
@@ -155,7 +155,21 @@ namespace DVLD_PresentationLayer
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Are you sure you want to delete user [" + dgvAllUsers.CurrentRow.Cells[0].Value + "]", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                //Perform Delele and refresh
+                if (clsUser.DeleteUser((int)dgvAllUsers.CurrentRow.Cells[0].Value))
+                {
 
+                    MessageBox.Show("User Deleted Successfully.");
+                    _RefreshUsersList();
+                    _GetUsersCount();
+
+                }
+                else
+                    MessageBox.Show("User was not deleted because it has data linked to it.",
+                        "Delete Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
