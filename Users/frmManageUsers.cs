@@ -40,7 +40,7 @@ namespace DVLD_PresentationLayer
 
         private void cbxFilterUser_SelectedIndexChanged(object sender, EventArgs e)
         {
-            bool isNone = cbxFilterUser.Text == "None";
+            bool isNone = cbxFilterUser.Text == "All";
             bool isActive = cbxFilterUser.Text == "Is Active";
 
             txtUserFilter.Visible = !isNone && !isActive;
@@ -122,7 +122,7 @@ namespace DVLD_PresentationLayer
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-            Form frmCreateNewUser = new frmAddEditUser();
+            Form frmCreateNewUser = new frmAddEditUser(-1);
             frmCreateNewUser.ShowDialog();
             _RefreshUsersList();
         }
@@ -132,6 +132,35 @@ namespace DVLD_PresentationLayer
             if ((cbxFilterUser.SelectedIndex == 1 || cbxFilterUser.SelectedIndex == 3)
              && !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
                 e.Handled = true;
+        }
+
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void addNewUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditUser frm = new frmAddEditUser((int)dgvAllUsers.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+
+            _RefreshUsersList();
+            _GetUsersCount();
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

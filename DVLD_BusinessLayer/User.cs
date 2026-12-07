@@ -74,11 +74,72 @@ namespace DVLD_BusinessLayer
         {
             return clsUsersData.GetAllInActiveUsers();
         }
-
-       
         public static bool IsUserExistForPersonID(int PersonID)
         {
             return clsUsersData.IsUserExistForPersonID(PersonID);
         }
+        private bool _AddNewUser()
+        {
+            this.UserID = clsUsersData.AddNewUser(this.PersonID, this.UserName, this.Password, this.IsActive);
+            return (this.UserID != -1);
+        }
+
+        private bool _UpdateUser()
+        {
+            return clsUsersData.UpdateUser(this.UserID, this.UserName, this.Password, this.IsActive);
+        }
+        public bool Save()
+        {
+            switch (Mode)
+            {
+                case enMode.AddNew:
+                    if (_AddNewUser())
+                    {
+                        Mode = enMode.Update;
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                case enMode.Update:
+                    return _UpdateUser();
+
+
+            }
+            return false;
+
+        }
+        public void SetPassword(string Password) {
+            
+            this.Password = BCrypt.Net.BCrypt.HashPassword(Password);
+        }
+
+        public bool VerifyPassword(string plainPassword)
+        {
+            return BCrypt.Net.BCrypt.Verify(plainPassword, this.Password);
+        }
+        public static clsUser Find(int ID)
+        {
+            string UserName = "", Password = "";
+            int PersonID = -1;
+            bool IsActive = true;
+
+
+            if (clsUsersData.GetUserInfoByID(ID, ref PersonID, ref UserName, ref Password, ref IsActive))
+            {
+                return new clsUser(ID, PersonID, clsPerson.Find(PersonID), UserName, Password, IsActive);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static bool FindUserByUserName(string UserName)
+        {
+            return clsUsersData.IsUserNameExist(UserName);
+        }
+
     }
 }

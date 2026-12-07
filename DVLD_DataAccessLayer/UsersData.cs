@@ -71,7 +71,7 @@ namespace DVLD_DataAccessLayer
             }
             catch (Exception ex)
             {
-                throw new Exception("Error retrieving all users information: ", ex);
+                throw new Exception("Error counting users: ", ex);
             }
             finally
             {
@@ -308,6 +308,153 @@ namespace DVLD_DataAccessLayer
                 connection.Close();
             }
             return exists;
+        }
+
+        public static int AddNewUser(int PersonID, string UserName, string Password
+            , bool IsActive )
+        {
+            //this function will return the new UserID id if succeeded and -1 if not.
+             int UserID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"INSERT INTO Users (PersonID, UserName, Password, IsActive) 
+                           VALUES (@PersonID, @UserName, @Password, @IsActive); 
+                           SELECT SCOPE_IDENTITY();"; // Get the last inserted ID
+
+            
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@PersonID", PersonID);
+            command.Parameters.AddWithValue("@UserName", UserName);
+            command.Parameters.AddWithValue("@Password", Password);
+            command.Parameters.AddWithValue("@IsActive", IsActive);
+
+            try
+            {
+                connection.Open();
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                {
+                    UserID = insertedID;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error adding new user: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return UserID;
+        }
+
+        public static bool UpdateUser(int UserID, string UserName, string Password, bool IsActive)
+        {
+            bool isUpdated = false;
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"UPDATE Users 
+                             SET     UserName = @UserName, 
+                                     Password = @Password, 
+                                     IsActive = @IsActive
+                             WHERE UserID = @UserID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@UserID", UserID);
+            command.Parameters.AddWithValue("@UserName", UserName);
+            command.Parameters.AddWithValue("@Password", Password);
+            command.Parameters.AddWithValue("@IsActive", IsActive);
+            
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+                isUpdated = rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error updating user: " + UserID + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isUpdated;
+
+
+
+
+
+
+
+        }
+
+        public static bool IsUserNameExist(string UserName)
+        {
+            bool exists = false;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "SELECT Found = 1 FROM Users WHERE UserName = @UserName";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@UserName", UserName);
+
+            try
+            {
+                connection.Open();
+                exists = command.ExecuteScalar() != null;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error checking UserName " + UserName + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return exists;
+        }
+
+        public static bool GetUserInfoByID(int UserID, ref int PersonID, ref string UserName, ref string Password, ref bool IsActive)
+        {
+            bool found = false;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "SELECT * FROM Users WHERE UserID = @UserID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@UserID", UserID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    PersonID = reader.GetInt32(0);
+                    PersonID = (int)reader["PersonID"];
+                    UserName = (string)reader["UserName"];
+                    Password = (string)reader["Password"];
+                    IsActive = (bool)reader["IsActive"];
+                    found = true;
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving user info for UserID " + UserID + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return found;
         }
     }
 }

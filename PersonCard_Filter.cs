@@ -14,9 +14,30 @@ namespace DVLD_PresentationLayer
     public partial class PersonCard_Filter : UserControl
     {
         public int SelectedPersonID { get; private set; } = -1;
+
         public PersonCard_Filter()
         {
             InitializeComponent();
+        }
+        public void LoadPersonInfo(int PersonID)
+        {
+            clsPerson person = clsPerson.Find(PersonID);
+            if (person != null)
+            {
+                personCard1.LoadPersonInfo(person);
+                SelectedPersonID = person.ID; // Store the selected person's ID
+            }
+            else
+            {
+                SelectedPersonID = -1; // Reset the selected person's ID
+                MessageBox.Show("No person found with the given criteria.", "Search Result", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        public bool FilterEnabled
+        {
+            set { groupBox1.Enabled = value; }       // false = combo + textbox + boutons grisés
+
         }
 
         private void PersonCard_Filter_Load(object sender, EventArgs e)
