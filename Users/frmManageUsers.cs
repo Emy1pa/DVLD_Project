@@ -136,7 +136,11 @@ namespace DVLD_PresentationLayer
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            Form UserDetails = new frmUserLoginInfo((int)dgvAllUsers.CurrentRow.Cells[0].Value);
+            UserDetails.ShowDialog();
 
+            _RefreshUsersList();
+            _GetUsersCount();
         }
 
         private void addNewUserToolStripMenuItem_Click(object sender, EventArgs e)

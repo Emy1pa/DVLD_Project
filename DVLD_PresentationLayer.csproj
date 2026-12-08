@@ -49,6 +49,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="userInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="userInfo.Designer.cs">
+      <DependentUpon>userInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmUserLoginInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmUserLoginInfo.Designer.cs">
+      <DependentUpon>frmUserLoginInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="Users\frmAddEditUser.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -99,6 +111,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="userInfo.resx">
+      <DependentUpon>userInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\frmUserLoginInfo.resx">
+      <DependentUpon>frmUserLoginInfo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Users\frmAddEditUser.resx">
       <DependentUpon>frmAddEditUser.cs</DependentUpon>
     </EmbeddedResource>
