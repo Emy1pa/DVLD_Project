@@ -18,6 +18,9 @@ namespace DVLD_PresentationLayer
 {
     public partial class frmAddEditPerson : Form
     {
+        public delegate void PersonSavedEventHandler(object sender, int personID);
+        public event PersonSavedEventHandler PersonSaved;
+
         public enum enMode { AddNew = 0, Update = 1 };
         private enMode _Mode;
 
@@ -290,12 +293,15 @@ namespace DVLD_PresentationLayer
                 _Mode = enMode.Update;
                 lblMode.Text = "Edit Person ID = " + _Person.ID;
                 lblPersonID.Text = _Person.ID.ToString();
+
+                PersonSaved?.Invoke(this, _Person.ID);
+
             }
             else
                 MessageBox.Show("Error: Data Is not Saved Successfully.");
 
 
-           
+
 
         }
 

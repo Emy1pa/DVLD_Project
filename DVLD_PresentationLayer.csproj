@@ -49,16 +49,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="frmChangePassword.cs">
+    <Compile Include="Users\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmChangePassword.Designer.cs">
+    <Compile Include="Users\frmChangePassword.Designer.cs">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="userInfo.cs">
+    <Compile Include="User_Defined_Controls\userInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="userInfo.Designer.cs">
+    <Compile Include="User_Defined_Controls\userInfo.Designer.cs">
       <DependentUpon>userInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Users\frmUserLoginInfo.cs">
@@ -73,10 +73,10 @@
     <Compile Include="Users\frmAddEditUser.Designer.cs">
       <DependentUpon>frmAddEditUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="PersonCard_Filter.cs">
+    <Compile Include="User_Defined_Controls\PersonCard_Filter.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PersonCard_Filter.Designer.cs">
+    <Compile Include="User_Defined_Controls\PersonCard_Filter.Designer.cs">
       <DependentUpon>PersonCard_Filter.cs</DependentUpon>
     </Compile>
     <Compile Include="Users\frmManageUsers.cs">
@@ -109,18 +109,18 @@
     <Compile Include="People\frmPersonDetails.Designer.cs">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="PersonCard.cs">
+    <Compile Include="User_Defined_Controls\PersonCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PersonCard.Designer.cs">
+    <Compile Include="User_Defined_Controls\PersonCard.Designer.cs">
       <DependentUpon>PersonCard.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="frmChangePassword.resx">
+    <EmbeddedResource Include="Users\frmChangePassword.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="userInfo.resx">
+    <EmbeddedResource Include="User_Defined_Controls\userInfo.resx">
       <DependentUpon>userInfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\frmUserLoginInfo.resx">
@@ -141,10 +141,10 @@
     <EmbeddedResource Include="People\frmPersonDetails.resx">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PersonCard.resx">
+    <EmbeddedResource Include="User_Defined_Controls\PersonCard.resx">
       <DependentUpon>PersonCard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PersonCard_Filter.resx">
+    <EmbeddedResource Include="User_Defined_Controls\PersonCard_Filter.resx">
       <DependentUpon>PersonCard_Filter.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">

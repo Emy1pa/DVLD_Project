@@ -64,6 +64,7 @@
             this.pctAddPerson.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.pctAddPerson.TabIndex = 20;
             this.pctAddPerson.TabStop = false;
+            this.pctAddPerson.Click += new System.EventHandler(this.pctAddPerson_Click);
             // 
             // pctSearchPerson
             // 

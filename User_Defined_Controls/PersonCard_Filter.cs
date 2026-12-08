@@ -103,6 +103,21 @@ namespace DVLD_PresentationLayer
                 e.Handled = true;
         }
 
-       
+        private void pctAddPerson_Click(object sender, EventArgs e)
+        {
+            frmAddEditPerson frmAddEditPerson = new frmAddEditPerson(-1);
+            frmAddEditPerson.PersonSaved += FormPerson_DataBack;
+
+            frmAddEditPerson.ShowDialog();
+
+        }
+
+        private void FormPerson_DataBack(object sender, int PersonID)
+        {
+            if (PersonID != -1)
+            {
+                LoadPersonInfo(PersonID);
+            }
+        }
     }
 }
