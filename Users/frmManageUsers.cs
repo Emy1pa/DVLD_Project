@@ -178,7 +178,11 @@ namespace DVLD_PresentationLayer
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            Form frmChangePassword = new frmChangePassword((int)dgvAllUsers.CurrentRow.Cells[0].Value);
+            frmChangePassword.ShowDialog();
 
+            _RefreshUsersList();
+            _GetUsersCount();
         }
     }
 }

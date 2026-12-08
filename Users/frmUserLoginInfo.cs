@@ -15,7 +15,6 @@ namespace DVLD_PresentationLayer
     {
         int _UserID;
         clsUser _User;
-        clsPerson _Person;
 
 
         public frmUserLoginInfo(int UserID)

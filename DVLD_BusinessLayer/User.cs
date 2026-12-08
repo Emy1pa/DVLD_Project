@@ -117,7 +117,15 @@ namespace DVLD_BusinessLayer
 
         public bool VerifyPassword(string plainPassword)
         {
-            return BCrypt.Net.BCrypt.Verify(plainPassword, this.Password);
+            try
+            {
+                return BCrypt.Net.BCrypt.Verify(plainPassword, this.Password);
+            }
+            catch (BCrypt.Net.SaltParseException)
+            {
+                // Le mot de passe dans la base n'est pas un hash BCrypt (ancien mot de passe en clair)
+                return false;
+            }
         }
         public static clsUser Find(int ID)
         {
