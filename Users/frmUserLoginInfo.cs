@@ -39,6 +39,9 @@ namespace DVLD_PresentationLayer
           userInfo1.LoadUserInfo(_User);
         }
 
-        
+        private void btnManagePeopleClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

@@ -154,5 +154,32 @@ namespace DVLD_BusinessLayer
             return clsUsersData.IsUserNameExist(UserName);
         }
 
+        public static clsUser FindByUserName(string username)
+        {
+            int UserID = -1, PersonID = -1;
+            string Password = "";
+            bool IsActive = false;
+
+            if (clsUsersData.GetUserInfoByUserName(username, ref UserID, ref PersonID, ref Password, ref IsActive))
+                return new clsUser(UserID, PersonID, clsPerson.Find(PersonID), username, Password, IsActive);
+
+            else
+                return null;
+ 
+        }
+        public static clsUser AuthenticateUser(string username, string password)
+        {
+            
+            clsUser User = FindByUserName(username);
+
+            if (User != null && User.VerifyPassword(password))
+            {
+                return User;
+            }
+            else
+            {
+                return null;
+            }
+        }
     }
 }

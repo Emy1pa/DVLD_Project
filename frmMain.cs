@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLD_BusinessLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,11 @@ namespace DVLD_PresentationLayer
 {
     public partial class frmMain : Form
     {
-        public frmMain()
+        private clsUser CurrentUser;
+        public frmMain(clsUser U)
         {
             InitializeComponent();
+            CurrentUser = U;
         }
 
         private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
@@ -27,6 +30,23 @@ namespace DVLD_PresentationLayer
         {
             Form frmManageUsers = new frmManageUsers();
             frmManageUsers.ShowDialog();
+        }
+
+        private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmChangePassword frmChangePassword = new frmChangePassword(CurrentUser.UserID);
+            frmChangePassword.ShowDialog();
+        }
+
+        private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmUserLoginInfo frmUserLoginInfo = new frmUserLoginInfo(CurrentUser.UserID);
+            frmUserLoginInfo.ShowDialog();
         }
     }
 }
