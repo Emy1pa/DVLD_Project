@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Global Classes\clsGlobal.cs" />
     <Compile Include="Users\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>

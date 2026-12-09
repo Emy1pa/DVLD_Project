@@ -8,11 +8,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
+using DVLD_PresentationLayer.Global_Classes;
+
+
 
 namespace DVLD_PresentationLayer.Users
 {
+    
     public partial class frmLoginScreen : Form
     {
+        const string UsersFileName = "UsersInfo.txt";
         public frmLoginScreen()
         {
             InitializeComponent();
@@ -35,27 +41,60 @@ namespace DVLD_PresentationLayer.Users
                 if (user == null)
                 {
                     // Authentication failed
+                    txtUserName.Focus();
                     MessageBox.Show("Invalid username or password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 else if (!user.IsActive)
                 {
                     // User is not active
+                    txtUserName.Focus();
                     MessageBox.Show("Your account is inactive. Please contact the administrator.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
+                // Remember Me functionality
+                if (chkRememberMe.Checked)
+                {
+                    clsGlobal.RememberUserNameAndPassword(username, password);
+                }
                 else
                 {
-                    // Authentication successful
-                    MessageBox.Show("Welcome, " + user.PersonInfo.FirstName + " " + user.PersonInfo.LastName + "!",
-                                                "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);                    // Proceed to the main application or next form
-                    this.Hide();
-                    frmMain mainForm = new frmMain(user);
-                    mainForm.ShowDialog();
-                    this.Close();
+                    clsGlobal.RememberUserNameAndPassword("", "");
+                    
                 }
+                
+                // Authentication successful
+                clsGlobal.CurrentUser = user;
+                this.Hide();
+                frmMain mainForm = new frmMain(user);
+                mainForm.ShowDialog();
+                this.Close();
+                
 
               }
             }
+
+        
+
+        private void frmLoginScreen_Load(object sender, EventArgs e)
+        {
+            string Username = string.Empty;
+            string Password = string.Empty;
+
+            if(clsGlobal.GetStoredCredentials(ref Username, ref Password))
+            {
+                txtUserName.Text = Username;
+                txtPassword.Text = Password;
+                chkRememberMe.Checked = true;
+            } else
+            {
+                chkRememberMe.Checked = false;
+            }
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
