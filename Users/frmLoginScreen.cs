@@ -26,14 +26,14 @@ namespace DVLD_PresentationLayer.Users
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            if (btnLogin.Enabled)
-            {
+            
                 string username = txtUserName.Text.Trim();
                 string password = txtPassword.Text.Trim();
 
                 if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
                 {
                     MessageBox.Show("Please enter both username and password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    
                     return;
                 }
 
@@ -71,8 +71,9 @@ namespace DVLD_PresentationLayer.Users
                 this.Close();
                 
 
-              }
-            }
+              
+            
+        }
 
         
 
@@ -88,6 +89,8 @@ namespace DVLD_PresentationLayer.Users
                 chkRememberMe.Checked = true;
             } else
             {
+                txtUserName.Text = "";
+                txtPassword.Text = "";
                 chkRememberMe.Checked = false;
             }
         }

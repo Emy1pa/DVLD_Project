@@ -49,6 +49,7 @@ namespace DVLD_PresentationLayer.Global_Classes
                     return false;
 
                 string[] Result = Line.Split(new string[] { _Separator }, StringSplitOptions.None);
+
                 if (Result.Length != 2)
                     return false;
 
