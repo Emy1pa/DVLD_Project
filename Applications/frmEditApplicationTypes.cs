@@ -47,6 +47,17 @@ namespace DVLD_PresentationLayer.Applications
             _LoadData();
         }
 
+        private bool _IsFormDirty()
+        {
+            bool isApplicationTitleChanged = 
+                txtTitle.Text.Trim() != _ApplicationTypes.ApplicationTypeTitle.Trim();
+
+            bool isApplicationFeesChanged =
+                txtFees.Text.Trim() != _ApplicationTypes.ApplicationFees.ToString().Trim();
+
+            return isApplicationTitleChanged || isApplicationFeesChanged;
+        }
+
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
@@ -58,7 +69,12 @@ namespace DVLD_PresentationLayer.Applications
                     MessageBoxIcon.Error
                 ); return;
             }
-
+            
+            if (!_IsFormDirty())
+            {
+                MessageBox.Show("No changes detected.");
+                return;
+            }
 
             _ApplicationTypes.ApplicationTypeTitle = txtTitle.Text;
 

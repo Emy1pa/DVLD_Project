@@ -61,5 +61,11 @@ namespace DVLD_PresentationLayer
             frmApplicationTypes frmApplicationType = new frmApplicationTypes();
             frmApplicationType.ShowDialog();
         }
+
+        private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageTestTypes frmManageTestTypes = new frmManageTestTypes();
+            frmManageTestTypes.ShowDialog();
+        }
     }
 }

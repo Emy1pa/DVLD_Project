@@ -49,7 +49,12 @@ namespace DVLD_PresentationLayer.Applications
             _GetApplicationTypesCount();
         }
 
-        
-
+        private void guna2ContextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            if (dgvAllApplicationTypes.CurrentRow == null)
+            {
+                e.Cancel = true;
+            }
+        }
     }
 }
