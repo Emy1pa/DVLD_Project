@@ -1,4 +1,5 @@
 ﻿using DVLD_BusinessLayer;
+using DVLD_PresentationLayer.Applications;
 using DVLD_PresentationLayer.Global_Classes;
 using DVLD_PresentationLayer.Users;
 using System;
@@ -55,6 +56,10 @@ namespace DVLD_PresentationLayer
             frmUserLoginInfo.ShowDialog();
         }
 
-       
+        private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmApplicationTypes frmApplicationType = new frmApplicationTypes();
+            frmApplicationType.ShowDialog();
+        }
     }
 }
