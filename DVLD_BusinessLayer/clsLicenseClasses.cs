@@ -15,15 +15,15 @@ namespace DVLD_BusinessLayer
 
         public int ID { set; get; }
 
-        public string ClassName { get; } = string.Empty;
+        public string ClassName { get; set; } = string.Empty;
 
-        public string ClassDescription {  get; }
+        public string ClassDescription { get; set; }
 
-        public byte MinimumAllowedAge {  get; }
+        public byte MinimumAllowedAge { get; set; }
 
-        public byte DefaultValidityLength {  get; }
+        public byte DefaultValidityLength { get; set; }
 
-        public float ClassFees { get; }
+        public float ClassFees { get; set; }
 
 
         public clsLicenseClasses()

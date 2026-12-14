@@ -29,11 +29,13 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmNewLocalDrivingLicense));
-            this.guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.lblLocalDrivingLicense = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.btnNext = new System.Windows.Forms.Button();
+            this.personCard_Filter1 = new DVLD_PresentationLayer.PersonCard_Filter();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.cbLicenseClasses = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblCreatedUser = new System.Windows.Forms.Label();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.label8 = new System.Windows.Forms.Label();
@@ -50,8 +52,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
-            this.cbLicenseClasses = new Guna.UI2.WinForms.Guna2ComboBox();
-            this.personCard_Filter1 = new DVLD_PresentationLayer.PersonCard_Filter();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -62,16 +62,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
             // 
-            // guna2HtmlLabel1
+            // lblLocalDrivingLicense
             // 
-            this.guna2HtmlLabel1.BackColor = System.Drawing.Color.Transparent;
-            this.guna2HtmlLabel1.Font = new System.Drawing.Font("Arial", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.guna2HtmlLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.guna2HtmlLabel1.Location = new System.Drawing.Point(317, 39);
-            this.guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            this.guna2HtmlLabel1.Size = new System.Drawing.Size(725, 48);
-            this.guna2HtmlLabel1.TabIndex = 3;
-            this.guna2HtmlLabel1.Text = "New Local Driving License Application ";
+            this.lblLocalDrivingLicense.BackColor = System.Drawing.Color.Transparent;
+            this.lblLocalDrivingLicense.Font = new System.Drawing.Font("Arial", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLocalDrivingLicense.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblLocalDrivingLicense.Location = new System.Drawing.Point(317, 39);
+            this.lblLocalDrivingLicense.Name = "lblLocalDrivingLicense";
+            this.lblLocalDrivingLicense.Size = new System.Drawing.Size(725, 48);
+            this.lblLocalDrivingLicense.TabIndex = 3;
+            this.lblLocalDrivingLicense.Text = "New Local Driving License Application ";
             // 
             // tabControl1
             // 
@@ -110,6 +110,13 @@
             this.btnNext.UseVisualStyleBackColor = true;
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
             // 
+            // personCard_Filter1
+            // 
+            this.personCard_Filter1.Location = new System.Drawing.Point(41, 23);
+            this.personCard_Filter1.Name = "personCard_Filter1";
+            this.personCard_Filter1.Size = new System.Drawing.Size(1167, 466);
+            this.personCard_Filter1.TabIndex = 0;
+            // 
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.cbLicenseClasses);
@@ -134,6 +141,21 @@
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Application Info";
             this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // cbLicenseClasses
+            // 
+            this.cbLicenseClasses.BackColor = System.Drawing.Color.Transparent;
+            this.cbLicenseClasses.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cbLicenseClasses.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbLicenseClasses.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cbLicenseClasses.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cbLicenseClasses.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cbLicenseClasses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
+            this.cbLicenseClasses.ItemHeight = 30;
+            this.cbLicenseClasses.Location = new System.Drawing.Point(495, 175);
+            this.cbLicenseClasses.Name = "cbLicenseClasses";
+            this.cbLicenseClasses.Size = new System.Drawing.Size(382, 36);
+            this.cbLicenseClasses.TabIndex = 26;
             // 
             // lblCreatedUser
             // 
@@ -176,6 +198,7 @@
             this.lblLicenseFees.Name = "lblLicenseFees";
             this.lblLicenseFees.Size = new System.Drawing.Size(60, 24);
             this.lblLicenseFees.TabIndex = 22;
+            this.lblLicenseFees.Tag = "15";
             this.lblLicenseFees.Text = "[???]";
             // 
             // lblTodayDate
@@ -312,29 +335,6 @@
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
             // 
-            // cbLicenseClasses
-            // 
-            this.cbLicenseClasses.BackColor = System.Drawing.Color.Transparent;
-            this.cbLicenseClasses.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.cbLicenseClasses.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbLicenseClasses.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cbLicenseClasses.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cbLicenseClasses.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cbLicenseClasses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
-            this.cbLicenseClasses.ItemHeight = 30;
-            this.cbLicenseClasses.Location = new System.Drawing.Point(495, 175);
-            this.cbLicenseClasses.Name = "cbLicenseClasses";
-            this.cbLicenseClasses.Size = new System.Drawing.Size(382, 36);
-            this.cbLicenseClasses.TabIndex = 26;
-            this.cbLicenseClasses.SelectedIndexChanged += new System.EventHandler(this.cbLicenseClasses_SelectedIndexChanged);
-            // 
-            // personCard_Filter1
-            // 
-            this.personCard_Filter1.Location = new System.Drawing.Point(41, 23);
-            this.personCard_Filter1.Name = "personCard_Filter1";
-            this.personCard_Filter1.Size = new System.Drawing.Size(1167, 466);
-            this.personCard_Filter1.TabIndex = 0;
-            // 
             // frmNewLocalDrivingLicense
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -343,7 +343,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.guna2HtmlLabel1);
+            this.Controls.Add(this.lblLocalDrivingLicense);
             this.Name = "frmNewLocalDrivingLicense";
             this.Text = "frmNewLocalDrivingLicense";
             this.Load += new System.EventHandler(this.frmNewLocalDrivingLicense_Load);
@@ -363,7 +363,7 @@
 
         #endregion
 
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel1;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblLocalDrivingLicense;
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.Button btnNext;

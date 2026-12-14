@@ -60,6 +60,14 @@ namespace DVLD_PresentationLayer
 
         private void _LoadData()
         {
+            if (_Mode == enMode.AddNew)
+            {
+
+                lblLocalDrivingLicense.Text = "New Local Driving License Application ";
+
+
+
+            }
             tabControl1.SelectedIndex = 0;
             lblTodayDate.Text = DateTime.Now.ToString("dd/MM/yyyy");
 
@@ -69,9 +77,10 @@ namespace DVLD_PresentationLayer
             _FillLicenseClassesInComboBox();
             cbLicenseClasses.SelectedIndex = 0;
 
-            clsLicenseClasses LicenseClass = clsLicenseClasses.FindByClasseName(cbLicenseClasses.SelectedItem.ToString());
+            //clsLicenseClasses LicenseClass = clsLicenseClasses.FindByClasseName(cbLicenseClasses.SelectedItem.ToString());
 
-            lblLicenseFees.Text = LicenseClass.ClassFees.ToString();
+            //lblLicenseFees.Text = LicenseClass.ClassFees.ToString();
+            lblLicenseFees.Text = lblLicenseFees.Tag.ToString();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -101,10 +110,10 @@ namespace DVLD_PresentationLayer
             }
         }
 
-        private void cbLicenseClasses_SelectedIndexChanged(object sender, EventArgs e)
+        /*private void cbLicenseClasses_SelectedIndexChanged(object sender, EventArgs e)
         {
             clsLicenseClasses LicenseClass = clsLicenseClasses.FindByClasseName(cbLicenseClasses.SelectedItem.ToString()) ;
             lblLicenseFees.Text= LicenseClass.ClassFees.ToString();
-        }
+        }*/
     }
 }
