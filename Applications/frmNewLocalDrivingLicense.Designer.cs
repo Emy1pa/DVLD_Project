@@ -33,7 +33,6 @@
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.btnNext = new System.Windows.Forms.Button();
-            this.personCard_Filter1 = new DVLD_PresentationLayer.PersonCard_Filter();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.cbLicenseClasses = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblCreatedUser = new System.Windows.Forms.Label();
@@ -48,10 +47,11 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label2 = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.lblUserID = new System.Windows.Forms.Label();
+            this.lblApplicationID = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
+            this.personCard_Filter1 = new DVLD_PresentationLayer.PersonCard_Filter();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -110,13 +110,6 @@
             this.btnNext.UseVisualStyleBackColor = true;
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
             // 
-            // personCard_Filter1
-            // 
-            this.personCard_Filter1.Location = new System.Drawing.Point(41, 23);
-            this.personCard_Filter1.Name = "personCard_Filter1";
-            this.personCard_Filter1.Size = new System.Drawing.Size(1167, 466);
-            this.personCard_Filter1.TabIndex = 0;
-            // 
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.cbLicenseClasses);
@@ -132,7 +125,7 @@
             this.tabPage2.Controls.Add(this.pictureBox1);
             this.tabPage2.Controls.Add(this.label2);
             this.tabPage2.Controls.Add(this.pictureBox3);
-            this.tabPage2.Controls.Add(this.lblUserID);
+            this.tabPage2.Controls.Add(this.lblApplicationID);
             this.tabPage2.Controls.Add(this.label3);
             this.tabPage2.Location = new System.Drawing.Point(4, 29);
             this.tabPage2.Name = "tabPage2";
@@ -285,16 +278,16 @@
             this.pictureBox3.TabIndex = 10;
             this.pictureBox3.TabStop = false;
             // 
-            // lblUserID
+            // lblApplicationID
             // 
-            this.lblUserID.AutoSize = true;
-            this.lblUserID.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUserID.ForeColor = System.Drawing.Color.Black;
-            this.lblUserID.Location = new System.Drawing.Point(491, 97);
-            this.lblUserID.Name = "lblUserID";
-            this.lblUserID.Size = new System.Drawing.Size(60, 24);
-            this.lblUserID.TabIndex = 3;
-            this.lblUserID.Text = "[???]";
+            this.lblApplicationID.AutoSize = true;
+            this.lblApplicationID.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblApplicationID.ForeColor = System.Drawing.Color.Black;
+            this.lblApplicationID.Location = new System.Drawing.Point(491, 97);
+            this.lblApplicationID.Name = "lblApplicationID";
+            this.lblApplicationID.Size = new System.Drawing.Size(60, 24);
+            this.lblApplicationID.TabIndex = 3;
+            this.lblApplicationID.Text = "[???]";
             // 
             // label3
             // 
@@ -334,6 +327,14 @@
             this.btnSave.TabIndex = 5;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // personCard_Filter1
+            // 
+            this.personCard_Filter1.Location = new System.Drawing.Point(41, 23);
+            this.personCard_Filter1.Name = "personCard_Filter1";
+            this.personCard_Filter1.Size = new System.Drawing.Size(1167, 466);
+            this.personCard_Filter1.TabIndex = 0;
             // 
             // frmNewLocalDrivingLicense
             // 
@@ -376,7 +377,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.Label lblUserID;
+        private System.Windows.Forms.Label lblApplicationID;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnSave;

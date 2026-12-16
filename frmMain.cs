@@ -75,14 +75,16 @@ namespace DVLD_PresentationLayer
 
         private void localLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmNewLocalDrivingLicense frmNewLocalDrivingLicense = new frmNewLocalDrivingLicense();
+            frmNewLocalDrivingLicense frmNewLocalDrivingLicense = new frmNewLocalDrivingLicense(-1);
             frmNewLocalDrivingLicense.ShowDialog();
         }
 
         private void localDrivingLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmNewLocalDrivingLicense frmNewLocalDrivingLicense = new frmNewLocalDrivingLicense();
+            frmNewLocalDrivingLicense frmNewLocalDrivingLicense = new frmNewLocalDrivingLicense(-1);
             frmNewLocalDrivingLicense.ShowDialog();
         }
+
+        
     }
 }

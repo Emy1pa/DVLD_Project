@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -30,7 +31,7 @@ namespace DVLD_BusinessLayer
             public int ApplicationTypeID { get; set; }
             public byte ApplicationStatus { get; set; }
             public DateTime LastStatusDate { get; set; }
-            public float PaidFees { get; set; }
+            public decimal PaidFees { get; set; }
             public int CreatedByUserID { get; set; }
 
             public clsApplication()
@@ -54,7 +55,7 @@ namespace DVLD_BusinessLayer
                 int ApplicationTypeID,
                 byte ApplicationStatus,
                 DateTime LastStatusDate,
-                float PaidFees,
+                decimal PaidFees,
                 int CreatedByUserID)
             {
                 this.ApplicationID = ApplicationID;
@@ -100,5 +101,23 @@ namespace DVLD_BusinessLayer
                         return false;
                 }
             }
+
+            public static clsApplication Find(int ID) {
+            int ApplicantPersonID = -1, ApplicationTypeID = -1, CreatedByUserID = -1;
+            DateTime ApplicationDate = DateTime.Now, LastStatusDate = DateTime.Now;
+            byte ApplicationStatus = (byte)enApplicationStatus.New;
+            decimal PaidFees = 0;
+
+            if (clsApplicationData.GetApplicationInfoByID(ID, ref ApplicantPersonID, ref ApplicationDate, ref ApplicationTypeID, ref ApplicationStatus, ref LastStatusDate,
+            ref PaidFees, ref CreatedByUserID))
+            {
+                return new clsApplication(ID, ApplicantPersonID, ApplicationDate, ApplicationTypeID, ApplicationStatus, LastStatusDate,
+                    PaidFees, CreatedByUserID);
+            }
+            else
+            {
+                return null;
+            }
+        }
         }
     }

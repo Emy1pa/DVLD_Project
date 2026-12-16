@@ -15,7 +15,7 @@ namespace DVLD_DataAccessLayer
             int ApplicationTypeID,
             byte ApplicationStatus,
             DateTime LastStatusDate,
-            float PaidFees,
+            decimal PaidFees,
             int CreatedByUserID)
         {
             int ApplicationID = -1;
@@ -63,5 +63,63 @@ namespace DVLD_DataAccessLayer
 
             return ApplicationID;
         }
+
+
+        public static bool GetApplicationInfoByID(
+            int ApplicationID,
+            ref int ApplicantPersonID,
+            ref DateTime ApplicationDate,
+            ref int ApplicationTypeID,
+            ref byte ApplicationStatus,
+            ref DateTime LastStatusDate,
+            ref decimal PaidFees,
+            ref int CreatedByUserID)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(
+                clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT * FROM Applications
+                     WHERE ApplicationID = @ApplicationID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    isFound = true;
+
+                    ApplicantPersonID = Convert.ToInt32(reader["ApplicantPersonID"]);
+                    ApplicationDate = Convert.ToDateTime(reader["ApplicationDate"]);
+                    ApplicationTypeID = Convert.ToInt32(reader["ApplicationTypeID"]);
+                    ApplicationStatus = Convert.ToByte(reader["ApplicationStatus"]);
+                    LastStatusDate = Convert.ToDateTime(reader["LastStatusDate"]);
+                    PaidFees = Convert.ToDecimal(reader["PaidFees"]);
+                    CreatedByUserID = Convert.ToInt32(reader["CreatedByUserID"]);
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving application information: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
+
+
     }
 }

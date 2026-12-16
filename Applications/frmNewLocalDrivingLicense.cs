@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TheArtOfDevHtmlRenderer.Adapters;
 
 namespace DVLD_PresentationLayer
 {
@@ -16,9 +17,20 @@ namespace DVLD_PresentationLayer
     {
         public enum enMode { AddNew = 0, Update = 1 };
         private enMode _Mode;
-        public frmNewLocalDrivingLicense()
+
+        int _ApplicationID;
+        clsApplication _Application;
+
+        public frmNewLocalDrivingLicense(int ApplicationID)
         {
             InitializeComponent();
+
+            _ApplicationID = ApplicationID;
+
+            if (_ApplicationID == -1)
+                _Mode = enMode.AddNew;
+            else
+                _Mode = enMode.Update;
         }
 
         private void _FillLicenseClassesInComboBox()
@@ -62,25 +74,38 @@ namespace DVLD_PresentationLayer
         {
             if (_Mode == enMode.AddNew)
             {
-
                 lblLocalDrivingLicense.Text = "New Local Driving License Application ";
-
-
-
+                lblTodayDate.Text = DateTime.Now.ToString("dd/MM/yyyy");
+                lblCreatedUser.Text = clsGlobal.CurrentUser.UserName;
+                _FillLicenseClassesInComboBox();
+                cbLicenseClasses.SelectedIndex = 0;
+                lblLicenseFees.Text = lblLicenseFees.Tag.ToString();
+                _Application = new clsApplication();
+                return;
             }
-            tabControl1.SelectedIndex = 0;
-            lblTodayDate.Text = DateTime.Now.ToString("dd/MM/yyyy");
 
-            lblCreatedUser.Text = clsGlobal.CurrentUser.UserName;
+            _Application = clsApplication.Find(_ApplicationID);
+
+            if (_Application == null)
+            {
+                MessageBox.Show("This form will be closed because No application with ID = " + _ApplicationID);
+                this.Close();
+                return;
+            }
+
+            lblLocalDrivingLicense.Text = "Edit Local Driving License Application = " ;
+
+            //tabControl1.SelectedIndex = 0;
+            //lblTodayDate.Text = _Application.ApplicationDate.ToString();
+            //lblCreatedUser.Text = (_Application.CreatedByUserID).
+
             
 
-            _FillLicenseClassesInComboBox();
-            cbLicenseClasses.SelectedIndex = 0;
+          
 
             //clsLicenseClasses LicenseClass = clsLicenseClasses.FindByClasseName(cbLicenseClasses.SelectedItem.ToString());
 
             //lblLicenseFees.Text = LicenseClass.ClassFees.ToString();
-            lblLicenseFees.Text = lblLicenseFees.Tag.ToString();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -108,6 +133,37 @@ namespace DVLD_PresentationLayer
                     e.Cancel = false;
                 }
             }
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+           
+
+            int ClassLicenseID = clsLicenseClasses.FindByClasseName(cbLicenseClasses.Text).ID;
+
+            _Application.ApplicationDate = Convert.ToDateTime(lblTodayDate.Text);
+            _Application.ApplicationTypeID = 1;
+            _Application.ApplicantPersonID = personCard_Filter1.SelectedPersonID;
+            _Application.PaidFees = Convert.ToDecimal(lblLicenseFees.Text);
+            _Application.CreatedByUserID = clsGlobal.CurrentUser.UserID;
+           
+
+
+
+
+            if (_Application.Save())
+            {
+                MessageBox.Show("Data Saved Successfully.");
+                _Mode = enMode.Update;
+                lblLocalDrivingLicense.Text = "Edit Local Driving License Application = ";
+                lblApplicationID.Text = _Application.ApplicationID.ToString();
+
+                
+
+            }
+            else
+                MessageBox.Show("Error: Data Is not Saved Successfully.");
+
         }
 
         /*private void cbLicenseClasses_SelectedIndexChanged(object sender, EventArgs e)
