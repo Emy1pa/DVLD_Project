@@ -20,6 +20,8 @@ namespace DVLD_PresentationLayer
 
         int _ApplicationID;
         clsApplication _Application;
+        clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication;
+
 
         public frmNewLocalDrivingLicense(int ApplicationID)
         {
@@ -75,37 +77,43 @@ namespace DVLD_PresentationLayer
             if (_Mode == enMode.AddNew)
             {
                 lblLocalDrivingLicense.Text = "New Local Driving License Application ";
+
                 lblTodayDate.Text = DateTime.Now.ToString("dd/MM/yyyy");
+
                 lblCreatedUser.Text = clsGlobal.CurrentUser.UserName;
+
                 _FillLicenseClassesInComboBox();
+
                 cbLicenseClasses.SelectedIndex = 0;
+
                 lblLicenseFees.Text = lblLicenseFees.Tag.ToString();
+
                 _Application = new clsApplication();
+                _LocalDrivingLicenseApplication = new clsLocalDrivingLicenseApplication();
                 return;
             }
 
             _Application = clsApplication.Find(_ApplicationID);
+            _LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByApplicationID(_ApplicationID);
 
-            if (_Application == null)
+            if (_LocalDrivingLicenseApplication == null)
             {
-                MessageBox.Show("This form will be closed because No application with ID = " + _ApplicationID);
+                MessageBox.Show("Local Driving License Application not found.");
                 this.Close();
                 return;
             }
 
-            lblLocalDrivingLicense.Text = "Edit Local Driving License Application = " ;
+            _FillLicenseClassesInComboBox();
+            for (int i = 0; i < cbLicenseClasses.Items.Count; i++) {
 
-            //tabControl1.SelectedIndex = 0;
-            //lblTodayDate.Text = _Application.ApplicationDate.ToString();
-            //lblCreatedUser.Text = (_Application.CreatedByUserID).
+                clsLicenseClasses LicenseClass = clsLicenseClasses.FindByClasseName(cbLicenseClasses.Items[i].ToString());
+                if(LicenseClass.ID == _LocalDrivingLicenseApplication.LicenseClassID)
+                {
+                    cbLicenseClasses.SelectedIndex = i;
+                    break;
+                }
+            }
 
-            
-
-          
-
-            //clsLicenseClasses LicenseClass = clsLicenseClasses.FindByClasseName(cbLicenseClasses.SelectedItem.ToString());
-
-            //lblLicenseFees.Text = LicenseClass.ClassFees.ToString();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -141,6 +149,7 @@ namespace DVLD_PresentationLayer
 
             int ClassLicenseID = clsLicenseClasses.FindByClasseName(cbLicenseClasses.Text).ID;
 
+
             _Application.ApplicationDate = Convert.ToDateTime(lblTodayDate.Text);
             _Application.ApplicationTypeID = 1;
             _Application.ApplicantPersonID = personCard_Filter1.SelectedPersonID;
@@ -153,9 +162,24 @@ namespace DVLD_PresentationLayer
 
             if (_Application.Save())
             {
+                if (_Mode == enMode.AddNew) {
+                    _LocalDrivingLicenseApplication.ApplicationID = _Application.ApplicationID;
+                    _LocalDrivingLicenseApplication.LicenseClassID = ClassLicenseID;
+
+                    if (!_LocalDrivingLicenseApplication.Save()) {
+                        MessageBox.Show(
+                       "Application saved, but Local Driving License Application was not saved.",
+                       "Error",
+                       MessageBoxButtons.OK,
+                       MessageBoxIcon.Error);
+
+                        return;
+                    }
+                }
                 MessageBox.Show("Data Saved Successfully.");
+
                 _Mode = enMode.Update;
-                lblLocalDrivingLicense.Text = "Edit Local Driving License Application = ";
+                lblLocalDrivingLicense.Text = "Edit Local Driving License Application";
                 lblApplicationID.Text = _Application.ApplicationID.ToString();
 
                 
@@ -166,10 +190,6 @@ namespace DVLD_PresentationLayer
 
         }
 
-        /*private void cbLicenseClasses_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            clsLicenseClasses LicenseClass = clsLicenseClasses.FindByClasseName(cbLicenseClasses.SelectedItem.ToString()) ;
-            lblLicenseFees.Text= LicenseClass.ClassFees.ToString();
-        }*/
+        
     }
 }
