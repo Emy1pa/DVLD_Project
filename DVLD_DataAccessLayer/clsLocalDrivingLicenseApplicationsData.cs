@@ -35,8 +35,8 @@ namespace DVLD_DataAccessLayer
             Status =
                 CASE
                     WHEN Applications.ApplicationStatus = 1 THEN 'New'
-                    WHEN Applications.ApplicationStatus = 2 THEN 'Completed'
-                    WHEN Applications.ApplicationStatus = 3 THEN 'Cancelled'
+                    WHEN Applications.ApplicationStatus = 2 THEN 'Cancelled'
+                    WHEN Applications.ApplicationStatus = 3 THEN 'Completed'
                 END
 
         FROM LocalDrivingLicenseApplications
@@ -306,7 +306,7 @@ namespace DVLD_DataAccessLayer
 
         }
 
-        public static DataTable GetLocalDrivingApplicationByNaionalNumber(int NationalNo)
+        public static DataTable GetLocalDrivingApplicationByNaionalNumber(string NationalNo)
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);

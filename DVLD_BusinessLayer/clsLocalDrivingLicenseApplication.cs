@@ -140,7 +140,7 @@ namespace DVLD_BusinessLayer
 
         // Search by National Number
         public static DataTable GetLocalDrivingApplicationByNationalNumber(
-            int NationalNo)
+            string NationalNo)
         {
             return clsLocalDrivingLicenseApplicationsData
                 .GetLocalDrivingApplicationByNaionalNumber(NationalNo);

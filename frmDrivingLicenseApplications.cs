@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace DVLD_PresentationLayer
 {
@@ -40,6 +41,84 @@ namespace DVLD_PresentationLayer
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void cbDrivingLicenseApplications_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool isNone = cbDrivingLicenseApplications.Text == "None";
+            bool isStatus = cbDrivingLicenseApplications.Text == "Status";
+
+            txtFilter.Visible = !isNone && !isStatus;
+            cbxStatus.Visible = isStatus;
+            cbxStatus.Enabled = isStatus;
+
+            txtFilter.Clear();
+            if (isStatus)
+                cbxStatus.SelectedIndex = 0;
+
+            _RefreshLocalDrivingLicenseApplicationsList();
+
+            if (txtFilter.Visible)
+                txtFilter.Focus();
+        }
+
+        private void txtFilter_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtFilter.Text))
+            {
+                _RefreshLocalDrivingLicenseApplicationsList();
+                return;
+            }
+
+            switch (cbDrivingLicenseApplications.SelectedIndex)
+            {
+
+                case 1:
+                    dgvDrivingApplications.DataSource = clsLocalDrivingLicenseApplication.GetLocalDrivingApplicationByID(int.TryParse(txtFilter.Text, out int LocalID) ? LocalID : -1);
+                    break;
+                case 2:
+                    dgvDrivingApplications.DataSource = clsLocalDrivingLicenseApplication.GetLocalDrivingApplicationByNationalNumber(txtFilter.Text);
+                    //_ShowSinglePerson(clsPerson.FindByNationalNo(txtFilter.Text));
+                    break;
+                case 3:
+                    dgvDrivingApplications.DataSource = clsLocalDrivingLicenseApplication.GetLocalDrivingApplicationByFullName(txtFilter.Text);
+                    break;
+
+            }
+        }
+
+        private void cbxStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbxStatus.SelectedIndex == 0)
+            {
+                _RefreshLocalDrivingLicenseApplicationsList();
+            }
+            else if (cbxStatus.SelectedIndex == 1)
+            {
+                dgvDrivingApplications.DataSource = clsLocalDrivingLicenseApplication.GetNewLocalDrivingLicenseApplications();
+            }
+            else if (cbxStatus.SelectedIndex == 2)
+            {
+                dgvDrivingApplications.DataSource = clsLocalDrivingLicenseApplication.GetCancelledLocalDrivingLicenseApplications();
+            }
+            else if (cbxStatus.SelectedIndex == 3)
+            {
+                dgvDrivingApplications.DataSource = clsLocalDrivingLicenseApplication.GetCompletedLocalDrivingLicenseApplications();
+            }
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+            frmNewLocalDrivingLicense frmNewLocalLicense = new frmNewLocalDrivingLicense(-1);
+            frmNewLocalLicense.ShowDialog();
+        }
+
+        private void ctxLocalDriving_Opening(object sender, CancelEventArgs e)
+        {
+            if (dgvDrivingApplications.CurrentRow == null)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }
