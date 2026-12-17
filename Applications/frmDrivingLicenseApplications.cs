@@ -120,5 +120,37 @@ namespace DVLD_PresentationLayer
                 e.Cancel = true;
             }
         }
+
+        private void cancelApplicationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if(dgvDrivingApplications.CurrentRow == null)
+                return;
+            int ApplicationID = Convert.ToInt32(dgvDrivingApplications.CurrentRow.Cells["ApplicationID"].Value);
+
+        if (MessageBox.Show(
+        "Are you sure you want to cancel this application?",
+        "Confirm Cancellation",
+        MessageBoxButtons.YesNo,
+        MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                if (clsLocalDrivingLicenseApplication.CancelApplication(ApplicationID))
+                {
+                    MessageBox.Show(
+                        "Application cancelled successfully.",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "Application cancellation failed.",
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+                _RefreshLocalDrivingLicenseApplicationsList();
+            }
+        }
     }
 }

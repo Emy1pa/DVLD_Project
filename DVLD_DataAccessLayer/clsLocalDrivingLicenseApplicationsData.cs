@@ -446,6 +446,39 @@ namespace DVLD_DataAccessLayer
 
         }
 
+        public static bool CancelLocalDrivingLicenseApplication(int ApplicationID)
+        {
+            bool isUpdated = false;
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"UPDATE Applications 
+                           SET   ApplicationStatus = 2,
+                           LastStatusDate = @LastStatusDate
+	        WHERE ApplicationID = @ApplicationID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+            command.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+                isUpdated = rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error updating local driving license application : " + ApplicationID + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isUpdated;
+
+        }
+
 
     }
 }

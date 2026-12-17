@@ -85,10 +85,10 @@
     <Compile Include="Applications\frmNewLocalDrivingLicense.Designer.cs">
       <DependentUpon>frmNewLocalDrivingLicense.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmDrivingLicenseApplications.cs">
+    <Compile Include="Applications\frmDrivingLicenseApplications.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmDrivingLicenseApplications.Designer.cs">
+    <Compile Include="Applications\frmDrivingLicenseApplications.Designer.cs">
       <DependentUpon>frmDrivingLicenseApplications.cs</DependentUpon>
     </Compile>
     <Compile Include="Global Classes\clsGlobal.cs" />
@@ -181,7 +181,7 @@
     <EmbeddedResource Include="Applications\frmNewLocalDrivingLicense.resx">
       <DependentUpon>frmNewLocalDrivingLicense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDrivingLicenseApplications.resx">
+    <EmbeddedResource Include="Applications\frmDrivingLicenseApplications.resx">
       <DependentUpon>frmDrivingLicenseApplications.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\frmChangePassword.resx">

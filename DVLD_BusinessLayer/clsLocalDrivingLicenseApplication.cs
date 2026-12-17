@@ -166,5 +166,10 @@ namespace DVLD_BusinessLayer
             return clsLocalDrivingLicenseApplicationsData
                 .GetCanceldLocalDrivingLicenseApplications();
         }
+
+        public static bool CancelApplication(int ApplicationID)
+        {
+            return clsLocalDrivingLicenseApplicationsData.CancelLocalDrivingLicenseApplication(ApplicationID);
+        }
     }
 }
