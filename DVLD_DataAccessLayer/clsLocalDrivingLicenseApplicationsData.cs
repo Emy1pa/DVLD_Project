@@ -1,6 +1,7 @@
 ﻿using DVLD_DataAccessLayer;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Security.Claims;
@@ -11,6 +12,74 @@ namespace DVLD_DataAccessLayer
 {
     public  class clsLocalDrivingLicenseApplicationsData
     {
+        private const string _LocalDrivingListQuery = @"SELECT
+            LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID,
+
+            LocalDrivingLicenseApplications.ApplicationID,
+
+            LicenseClasses.ClassName AS [Driving Class],
+
+            People.NationalNo,
+
+            FullName =
+                People.FirstName + ' ' +
+                People.SecondName + ' ' +
+                ISNULL(People.ThirdName + ' ', '') +
+                People.LastName,
+
+            Applications.ApplicationDate,
+
+            [Passed Tests] =
+                COUNT(CASE WHEN Tests.TestResult = 1 THEN 1 END),
+
+            Status =
+                CASE
+                    WHEN Applications.ApplicationStatus = 1 THEN 'New'
+                    WHEN Applications.ApplicationStatus = 2 THEN 'Completed'
+                    WHEN Applications.ApplicationStatus = 3 THEN 'Cancelled'
+                END
+
+        FROM LocalDrivingLicenseApplications
+
+        INNER JOIN LicenseClasses
+            ON LocalDrivingLicenseApplications.LicenseClassID =
+               LicenseClasses.LicenseClassID
+
+        INNER JOIN Applications
+            ON LocalDrivingLicenseApplications.ApplicationID =
+               Applications.ApplicationID
+
+        INNER JOIN People
+            ON Applications.ApplicantPersonID = People.PersonID
+
+        LEFT JOIN TestAppointments
+            ON TestAppointments.LocalDrivingLicenseApplicationID =
+               LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID
+
+        LEFT JOIN Tests
+            ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
+
+         ";
+
+        private const string _GroupByQuery = @" 
+        GROUP BY
+            LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID,
+            LocalDrivingLicenseApplications.ApplicationID,
+            LicenseClasses.ClassName,
+            People.NationalNo,
+            People.FirstName,
+            People.SecondName,
+            People.ThirdName,
+            People.LastName,
+            Applications.ApplicationDate,
+            Applications.ApplicationStatus";
+        private static string _EscapeLike(string value)
+        {
+            return value
+                .Replace("[", "[[]")   // ⚠️ toujours en PREMIER
+                .Replace("%", "[%]")
+                .Replace("_", "[_]");
+        }
         public static int AddNewLocalDrivingLicenseApplication(
             int ApplicationID, int LicenseClassID)
         {
@@ -52,7 +121,6 @@ namespace DVLD_DataAccessLayer
 
             return LocalDrivingLicenseApplicationID;
         }
-
 
         public static bool GetLocalDrivingLicenseApplicationInfoByApplicationID(
             int ApplicationID,
@@ -101,6 +169,284 @@ namespace DVLD_DataAccessLayer
 
             return IsFound;
         }
+
+        public static DataTable GetAllLocalDrivingLicenseApplicationInfo()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+            string query = _LocalDrivingListQuery + _GroupByQuery;
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+
+                dt.Load(reader); // Load the data from the reader into the DataTable
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all local driving license applications information: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+        public static int GetLocalDrivingLicenseApplicationsCount()
+        {
+            int count = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "SELECT COUNT(*) FROM LocalDrivingLicenseApplications";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+
+                connection.Open();
+                object result = command.ExecuteScalar();
+
+                count = (result != null) ? Convert.ToInt32(result) : 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all local driving license applications information: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return count;
+
+        }
+
+        public static DataTable GetLocalDrivingApplicationByFullName(string FullName)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+            string query = _LocalDrivingListQuery + @" WHERE People.FirstName + ' ' + People.SecondName
+                           + ' ' + ISNULL(People.ThirdName + ' ', '') + People.LastName LIKE @FullName "
+                           + _GroupByQuery;
+
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@FullName", "%" + _EscapeLike(FullName) + "%");
+
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+
+                dt.Load(reader); // Load the data from the reader into the DataTable
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving local driving application with FullName " + FullName + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+        public static DataTable GetLocalDrivingApplicationByID(int LocalDrivingApplicationID)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+            string query = _LocalDrivingListQuery + " WHERE  LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID = @LocalDrivingApplicationID "
+                + _GroupByQuery;
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@LocalDrivingApplicationID", LocalDrivingApplicationID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+
+                dt.Load(reader); // Load the data from the reader into the DataTable
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving local driving license application with ID " + LocalDrivingApplicationID + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+        public static DataTable GetLocalDrivingApplicationByNaionalNumber(int NationalNo)
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+            string query = _LocalDrivingListQuery + " WHERE  People.NationalNo = @NationalNo "
+                + _GroupByQuery;
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@NationalNo", NationalNo);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+
+                dt.Load(reader); // Load the data from the reader into the DataTable
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving local driving license application with NationalNo " + NationalNo + ": ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+        public static DataTable GetNewLocalDrivingLicenseApplications()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+
+            string query = _LocalDrivingListQuery + " WHERE Applications.ApplicationStatus = 1" + _GroupByQuery;
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+
+                dt.Load(reader); // Load the data from the reader into the DataTable
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all new local driving license applications : ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+        public static DataTable GetCompletedLocalDrivingLicenseApplications()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+
+            string query = _LocalDrivingListQuery + " WHERE Applications.ApplicationStatus = 2" 
+                + _GroupByQuery;
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+
+                dt.Load(reader); // Load the data from the reader into the DataTable
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all completed local driving license applications : ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+
+        public static DataTable GetCanceldLocalDrivingLicenseApplications()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+
+
+            string query = _LocalDrivingListQuery + " WHERE Applications.ApplicationStatus = 3"
+                + _GroupByQuery;
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+
+                dt.Load(reader); // Load the data from the reader into the DataTable
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving all canceld local driving license applications : ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+
+        }
+
+
     }
 }
 

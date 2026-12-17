@@ -81,8 +81,8 @@ namespace DVLD_PresentationLayer
 
         private void localDrivingLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmNewLocalDrivingLicense frmNewLocalDrivingLicense = new frmNewLocalDrivingLicense(-1);
-            frmNewLocalDrivingLicense.ShowDialog();
+            frmDrivingLicenseApplications frmLicenseApplications = new frmDrivingLicenseApplications();
+            frmLicenseApplications.ShowDialog();
         }
 
         

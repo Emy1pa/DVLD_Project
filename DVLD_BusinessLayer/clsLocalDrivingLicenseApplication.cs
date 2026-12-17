@@ -1,6 +1,7 @@
 ﻿using DVLD_DataAccessLayer;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -109,6 +110,61 @@ namespace DVLD_BusinessLayer
             }
 
             return false;
+        }
+
+        public static DataTable GetAllDrivingLicenseApplications()
+        {
+            return clsLocalDrivingLicenseApplicationsData.GetAllLocalDrivingLicenseApplicationInfo();
+        }
+
+        public static int GetALLLocalDrivingApplicationsCount()
+        {
+            return clsLocalDrivingLicenseApplicationsData.GetLocalDrivingLicenseApplicationsCount();
+        }
+
+        // Search by full name
+        public static DataTable GetLocalDrivingApplicationByFullName(
+            string FullName)
+        {
+            return clsLocalDrivingLicenseApplicationsData
+                .GetLocalDrivingApplicationByFullName(FullName);
+        }
+
+        // Search by local driving application ID
+        public static DataTable GetLocalDrivingApplicationByID(
+            int LocalDrivingApplicationID)
+        {
+            return clsLocalDrivingLicenseApplicationsData
+                .GetLocalDrivingApplicationByID(LocalDrivingApplicationID);
+        }
+
+        // Search by National Number
+        public static DataTable GetLocalDrivingApplicationByNationalNumber(
+            int NationalNo)
+        {
+            return clsLocalDrivingLicenseApplicationsData
+                .GetLocalDrivingApplicationByNaionalNumber(NationalNo);
+        }
+
+        // Get new applications
+        public static DataTable GetNewLocalDrivingLicenseApplications()
+        {
+            return clsLocalDrivingLicenseApplicationsData
+                .GetNewLocalDrivingLicenseApplications();
+        }
+
+        // Get completed applications
+        public static DataTable GetCompletedLocalDrivingLicenseApplications()
+        {
+            return clsLocalDrivingLicenseApplicationsData
+                .GetCompletedLocalDrivingLicenseApplications();
+        }
+
+        // Get cancelled applications
+        public static DataTable GetCancelledLocalDrivingLicenseApplications()
+        {
+            return clsLocalDrivingLicenseApplicationsData
+                .GetCanceldLocalDrivingLicenseApplications();
         }
     }
 }
