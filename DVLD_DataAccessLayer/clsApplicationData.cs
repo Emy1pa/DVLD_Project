@@ -120,6 +120,52 @@ namespace DVLD_DataAccessLayer
             return isFound;
         }
 
+        public static bool DoesPersonHaveActiveApplication(int PersonID, int LicenseClassID)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string Query = @"SELECT TOP 1 R = 'Y'
+            FROM Applications
+
+            INNER JOIN LocalDrivingLicenseApplications
+                ON Applications.ApplicationID =
+                   LocalDrivingLicenseApplications.ApplicationID
+
+            WHERE
+                LocalDrivingLicenseApplications.LicenseClassID = @LicenseClassID
+                AND Applications.ApplicantPersonID = @PersonID
+                AND Applications.ApplicationStatus = 1;";
+
+            SqlCommand cmd = new SqlCommand(Query, connection);
+
+            cmd.Parameters.AddWithValue("@PersonID", PersonID);
+            cmd.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
+
+            try
+            {
+                connection.Open();
+
+                object result = cmd.ExecuteScalar();
+
+                return result != null;
+
+
+                
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving application information: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            
+        }
+
 
     }
 }

@@ -111,6 +111,7 @@ namespace DVLD_PresentationLayer
         {
             frmNewLocalDrivingLicense frmNewLocalLicense = new frmNewLocalDrivingLicense(-1);
             frmNewLocalLicense.ShowDialog();
+            _RefreshLocalDrivingLicenseApplicationsList();
         }
 
         private void ctxLocalDriving_Opening(object sender, CancelEventArgs e)

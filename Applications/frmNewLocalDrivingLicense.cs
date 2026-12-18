@@ -155,9 +155,19 @@ namespace DVLD_PresentationLayer
             _Application.ApplicantPersonID = personCard_Filter1.SelectedPersonID;
             _Application.PaidFees = Convert.ToDecimal(lblLicenseFees.Text);
             _Application.CreatedByUserID = clsGlobal.CurrentUser.UserID;
-           
 
 
+            if (_Mode == enMode.AddNew && clsApplication.DoesPersonHaveActiveApplication(_Application.ApplicantPersonID, ClassLicenseID))
+            {
+                MessageBox.Show(
+                 "This person already has an active application for the selected license class.",
+                 "Duplicate Application",
+                 MessageBoxButtons.OK,
+                 MessageBoxIcon.Warning
+                );
+
+                return;
+            }
 
 
             if (_Application.Save())

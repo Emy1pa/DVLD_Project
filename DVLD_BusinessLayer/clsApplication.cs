@@ -119,5 +119,11 @@ namespace DVLD_BusinessLayer
                 return null;
             }
         }
+
+        public static bool DoesPersonHaveActiveApplication(int PersonID, int LicenseClassID)
+        {
+            return clsApplicationData.DoesPersonHaveActiveApplication(PersonID, LicenseClassID);
         }
+
     }
+}
