@@ -54,7 +54,5 @@ namespace DVLD_PresentationLayer
         }
 
         
-
-       
     }
 }

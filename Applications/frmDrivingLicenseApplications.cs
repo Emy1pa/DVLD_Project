@@ -1,4 +1,5 @@
 ﻿using DVLD_BusinessLayer;
+using DVLD_PresentationLayer.Tests.Test_Types;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -152,6 +153,13 @@ namespace DVLD_PresentationLayer
                 }
                 _RefreshLocalDrivingLicenseApplicationsList();
             }
+        }
+
+        private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmVisionTestAppointments visionTest = new frmVisionTestAppointments((int)dgvDrivingApplications.CurrentRow.Cells[0].Value);
+           
+            visionTest.ShowDialog();
         }
     }
 }

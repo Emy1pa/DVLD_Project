@@ -76,6 +76,31 @@ namespace DVLD_BusinessLayer
         }
 
 
+        public static clsLocalDrivingLicenseApplication FindByID(
+           int LocalDrivingLicenseApplicationID)
+        {
+            int ApplicationID = -1;
+
+            int LicenseClassID = -1;
+
+            bool IsFound =
+                clsLocalDrivingLicenseApplicationsData
+                .GetLocalDrivingApplicationByID(
+                    LocalDrivingLicenseApplicationID,
+                    ref ApplicationID,
+                    ref LicenseClassID);
+
+            if (IsFound)
+            {
+                return new clsLocalDrivingLicenseApplication(
+                    LocalDrivingLicenseApplicationID,
+                    ApplicationID,
+                    LicenseClassID);
+            }
+
+            return null;
+        }
+
         // AddNew
         private bool _AddNewLocalDrivingLicenseApplication()
         {
@@ -170,6 +195,11 @@ namespace DVLD_BusinessLayer
         public static bool CancelApplication(int ApplicationID)
         {
             return clsLocalDrivingLicenseApplicationsData.CancelLocalDrivingLicenseApplication(ApplicationID);
+        }
+
+        public static int GetALLPassedTestsCount(int LocalDrivingID)
+        {
+            return clsLocalDrivingLicenseApplicationsData.GetPassedTestCount(LocalDrivingID);
         }
     }
 }

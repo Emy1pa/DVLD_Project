@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace DVLD_DataAccessLayer
 {
-    public  class clsLocalDrivingLicenseApplicationsData
+    public class clsLocalDrivingLicenseApplicationsData
     {
         private const string _LocalDrivingListQuery = @"SELECT
             LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID,
@@ -122,6 +122,53 @@ namespace DVLD_DataAccessLayer
             return LocalDrivingLicenseApplicationID;
         }
 
+
+        public static int GetPassedTestCount(int LocalDrivingApplicationID) {
+            
+            int count = 0;
+
+            SqlConnection connection = new SqlConnection(
+                           clsDataAccessSettings.ConnectionString);
+
+               string Query = @"SELECT
+                COUNT(CASE WHEN Tests.TestResult = 1 THEN 1 END)
+                FROM LocalDrivingLicenseApplications
+
+                LEFT JOIN TestAppointments
+                    ON TestAppointments.LocalDrivingLicenseApplicationID =
+                       LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID
+
+                LEFT JOIN Tests
+                    ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
+
+                WHERE LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID =
+                      @LocalDrivingLicenseApplicationID;";
+
+                SqlCommand cmd = new SqlCommand(Query, connection);
+                cmd.Parameters.AddWithValue(
+                    "@LocalDrivingLicenseApplicationID",
+                    LocalDrivingApplicationID
+            );
+            try
+            {
+
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+
+                count = (result != null) ? Convert.ToInt32(result) : 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving passed test count: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return count;
+        }
+
         public static bool GetLocalDrivingLicenseApplicationInfoByApplicationID(
             int ApplicationID,
             ref int LocalDrivingLicenseApplicationID,
@@ -152,6 +199,55 @@ namespace DVLD_DataAccessLayer
 
                     LocalDrivingLicenseApplicationID =
                         (int)reader["LocalDrivingLicenseApplicationID"];
+
+                    LicenseClassID = (int)reader["LicenseClassID"];
+                }
+
+                reader.Close();
+            }
+            catch
+            {
+                IsFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return IsFound;
+        }
+
+
+        public static bool GetLocalDrivingApplicationByID(
+            int LocalDrivingLicenseApplicationID,
+            ref int ApplicationID,
+            ref int LicenseClassID)
+        {
+            bool IsFound = false;
+
+            SqlConnection connection = new SqlConnection(
+                clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT *
+                             FROM LocalDrivingLicenseApplications
+                             WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    IsFound = true;
+
+                    ApplicationID =
+                        (int)reader["ApplicationID"];
 
                     LicenseClassID = (int)reader["LicenseClassID"];
                 }
