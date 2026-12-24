@@ -92,22 +92,23 @@
       <DependentUpon>frmDrivingLicenseApplications.cs</DependentUpon>
     </Compile>
     <Compile Include="Global Classes\clsGlobal.cs" />
+    <Compile Include="Global Classes\clsValidation.cs" />
     <Compile Include="Users\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Users\frmChangePassword.Designer.cs">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="Users\frmLoginScreen.cs">
+    <Compile Include="Login\frmLoginScreen.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Users\frmLoginScreen.Designer.cs">
+    <Compile Include="Login\frmLoginScreen.Designer.cs">
       <DependentUpon>frmLoginScreen.cs</DependentUpon>
     </Compile>
-    <Compile Include="User_Defined_Controls\userInfo.cs">
+    <Compile Include="Users\Controls\userInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="User_Defined_Controls\userInfo.Designer.cs">
+    <Compile Include="Users\Controls\userInfo.Designer.cs">
       <DependentUpon>userInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Users\frmUserLoginInfo.cs">
@@ -122,10 +123,10 @@
     <Compile Include="Users\frmAddEditUser.Designer.cs">
       <DependentUpon>frmAddEditUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="User_Defined_Controls\PersonCard_Filter.cs">
+    <Compile Include="People\Controls\PersonCard_Filter.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="User_Defined_Controls\PersonCard_Filter.Designer.cs">
+    <Compile Include="People\Controls\PersonCard_Filter.Designer.cs">
       <DependentUpon>PersonCard_Filter.cs</DependentUpon>
     </Compile>
     <Compile Include="Users\frmManageUsers.cs">
@@ -158,10 +159,10 @@
     <Compile Include="People\frmPersonDetails.Designer.cs">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="User_Defined_Controls\PersonCard.cs">
+    <Compile Include="People\Controls\PersonCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="User_Defined_Controls\PersonCard.Designer.cs">
+    <Compile Include="People\Controls\PersonCard.Designer.cs">
       <DependentUpon>PersonCard.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
@@ -187,10 +188,10 @@
     <EmbeddedResource Include="Users\frmChangePassword.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Users\frmLoginScreen.resx">
+    <EmbeddedResource Include="Login\frmLoginScreen.resx">
       <DependentUpon>frmLoginScreen.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="User_Defined_Controls\userInfo.resx">
+    <EmbeddedResource Include="Users\Controls\userInfo.resx">
       <DependentUpon>userInfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\frmUserLoginInfo.resx">
@@ -211,10 +212,10 @@
     <EmbeddedResource Include="People\frmPersonDetails.resx">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="User_Defined_Controls\PersonCard.resx">
+    <EmbeddedResource Include="People\Controls\PersonCard.resx">
       <DependentUpon>PersonCard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="User_Defined_Controls\PersonCard_Filter.resx">
+    <EmbeddedResource Include="People\Controls\PersonCard_Filter.resx">
       <DependentUpon>PersonCard_Filter.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -412,6 +413,28 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\PersonLicenseHistory 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Applications\Application Types\" />
+    <Folder Include="Applications\Controls\" />
+    <Folder Include="Applications\International License\" />
+    <Folder Include="Applications\Local Driving License\" />
+    <Folder Include="Applications\Release Detained License\" />
+    <Folder Include="Applications\Renew Local License\" />
+    <Folder Include="Applications\ReplaceLostOrDamagedLicense\" />
+    <Folder Include="Drivers\" />
+    <Folder Include="Licenses\Controls\" />
+    <Folder Include="Licenses\Detain License\" />
+    <Folder Include="Licenses\International Licenses\Controls\" />
+    <Folder Include="Licenses\Local Licenses\Controls\" />
+    <Folder Include="Tests\Controls\" />
+    <Folder Include="Tests\Test Types\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Local 321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\IconLogo1.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

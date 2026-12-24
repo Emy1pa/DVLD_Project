@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 using System.IO;
+using DVLD_PresentationLayer.Global_Classes;
 
 
 namespace DVLD_PresentationLayer
@@ -312,7 +313,7 @@ namespace DVLD_PresentationLayer
                 e.Cancel = false;
                 errorProvider1.SetError(txtEmail, null);
             } 
-            else if (txtEmail.Text.Contains("@"))
+            else if (clsValidation.ValidateEmail(txtEmail.Text))
             {
                 e.Cancel = false;
                 errorProvider1.SetError(txtEmail, null);
