@@ -31,16 +31,16 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmVisionTestAppointments));
             this.lblLocalDrivingLicense = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.label21 = new System.Windows.Forms.Label();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.dgvAllPeople = new System.Windows.Forms.DataGridView();
             this.lblDrivingApplicationsRecords = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.ctrlApplicationBasicInfo1 = new DVLD_PresentationLayer.Applications.Controls.ctrlApplicationBasicInfo();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllPeople)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvAllPeople)).BeginInit();
             this.SuspendLayout();
             // 
             // lblLocalDrivingLicense
@@ -63,26 +63,6 @@
             this.label21.Size = new System.Drawing.Size(182, 29);
             this.label21.TabIndex = 68;
             this.label21.Text = "Appointments:";
-            // 
-            // pictureBox3
-            // 
-            this.pictureBox3.Image = global::DVLD_PresentationLayer.Properties.Resources.AddAppointment_32;
-            this.pictureBox3.Location = new System.Drawing.Point(1033, 624);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(53, 40);
-            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox3.TabIndex = 69;
-            this.pictureBox3.TabStop = false;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = global::DVLD_PresentationLayer.Properties.Resources.Vision_512;
-            this.pictureBox2.Location = new System.Drawing.Point(461, 13);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(173, 117);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 15;
-            this.pictureBox2.TabStop = false;
             // 
             // dgvAllPeople
             // 
@@ -135,6 +115,29 @@
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
+            // pictureBox3
+            // 
+            this.pictureBox3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pictureBox3.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox3.Image = global::DVLD_PresentationLayer.Properties.Resources.AddAppointment_32;
+            this.pictureBox3.Location = new System.Drawing.Point(1033, 624);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(53, 40);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox3.TabIndex = 69;
+            this.pictureBox3.TabStop = false;
+            this.pictureBox3.Click += new System.EventHandler(this.pictureBox3_Click);
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::DVLD_PresentationLayer.Properties.Resources.Vision_512;
+            this.pictureBox2.Location = new System.Drawing.Point(461, 13);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(173, 117);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 15;
+            this.pictureBox2.TabStop = false;
+            // 
             // ctrlApplicationBasicInfo1
             // 
             this.ctrlApplicationBasicInfo1.Location = new System.Drawing.Point(23, 169);
@@ -158,11 +161,11 @@
             this.Controls.Add(this.pictureBox2);
             this.Name = "frmVisionTestAppointments";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "frmVisionTestAppointments";
+            this.Text = "Vision Test Appointments";
             this.Load += new System.EventHandler(this.frmVisionTestAppointments_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllPeople)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvAllPeople)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

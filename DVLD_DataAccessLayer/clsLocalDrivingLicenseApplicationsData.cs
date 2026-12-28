@@ -575,7 +575,40 @@ namespace DVLD_DataAccessLayer
 
         }
 
+        public static int GetTrialsCount(int LocalDrivingApplicationID, int TestTypeID) {
 
+            int count = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string Query = @"SELECT COUNT(*)
+                     FROM TestAppointments
+                     INNER JOIN Tests
+                         ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
+                     WHERE TestAppointments.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID
+                       AND TestAppointments.TestTypeID = @TestTypeID;";
+
+            SqlCommand cmd = new SqlCommand(Query, connection);
+            cmd.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingApplicationID);
+            cmd.Parameters.AddWithValue("@TestTypeID", TestTypeID);
+
+            try
+            {
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+                count = (result != null) ? Convert.ToInt32(result) : 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error retrieving trials count: ", ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return count;
+        }
     }
 }
 

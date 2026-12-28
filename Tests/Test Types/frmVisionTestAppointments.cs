@@ -29,5 +29,11 @@ namespace DVLD_PresentationLayer.Tests.Test_Types
         {
             this.Close();
         }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+            frmScheduleTest ScheduleTest = new frmScheduleTest(_LocalDrivingApplicationID, 1);
+            ScheduleTest.ShowDialog();
+        }
     }
 }

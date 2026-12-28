@@ -201,5 +201,10 @@ namespace DVLD_BusinessLayer
         {
             return clsLocalDrivingLicenseApplicationsData.GetPassedTestCount(LocalDrivingID);
         }
+
+        public static int GetTrialsCount(int LocalDrivingID, int TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationsData.GetTrialsCount(LocalDrivingID, TestTypeID);
+        }
     }
 }
