@@ -37,10 +37,10 @@
             this.chkRememberMe = new System.Windows.Forms.CheckBox();
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
             this.label4 = new System.Windows.Forms.Label();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.btnUserLogin = new Guna.UI2.WinForms.Guna2Button();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
@@ -123,7 +123,7 @@
             this.guna2Panel1.Controls.Add(this.label6);
             this.guna2Panel1.Location = new System.Drawing.Point(0, 1);
             this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(587, 546);
+            this.guna2Panel1.Size = new System.Drawing.Size(587, 554);
             this.guna2Panel1.TabIndex = 17;
             // 
             // label4
@@ -137,6 +137,16 @@
             this.label4.Size = new System.Drawing.Size(144, 29);
             this.label4.TabIndex = 140;
             this.label4.Text = "Version 1.0";
+            // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Image = global::DVLD_PresentationLayer.Properties.Resources.IconLogo1;
+            this.pictureBox3.Location = new System.Drawing.Point(186, 73);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(218, 201);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox3.TabIndex = 141;
+            this.pictureBox3.TabStop = false;
             // 
             // label3
             // 
@@ -173,16 +183,6 @@
             this.label6.TabIndex = 137;
             this.label6.Text = "Welcom To ";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // pictureBox3
-            // 
-            this.pictureBox3.Image = global::DVLD_PresentationLayer.Properties.Resources.IconLogo1;
-            this.pictureBox3.Location = new System.Drawing.Point(186, 73);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(218, 201);
-            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox3.TabIndex = 141;
-            this.pictureBox3.TabStop = false;
             // 
             // btnUserLogin
             // 

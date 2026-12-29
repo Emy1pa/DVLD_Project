@@ -28,17 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmVisionTestAppointments));
             this.lblLocalDrivingLicense = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.label21 = new System.Windows.Forms.Label();
-            this.dgvAllPeople = new System.Windows.Forms.DataGridView();
+            this.dgvAllAppointments = new System.Windows.Forms.DataGridView();
             this.lblDrivingApplicationsRecords = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.ctxAppointment = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.ctrlApplicationBasicInfo1 = new DVLD_PresentationLayer.Applications.Controls.ctrlApplicationBasicInfo();
             this.btnClose = new System.Windows.Forms.Button();
+            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.takeTestToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.ctrlApplicationBasicInfo1 = new DVLD_PresentationLayer.Applications.Controls.ctrlApplicationBasicInfo();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvAllPeople)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllAppointments)).BeginInit();
+            this.ctxAppointment.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
@@ -64,21 +69,22 @@
             this.label21.TabIndex = 68;
             this.label21.Text = "Appointments:";
             // 
-            // dgvAllPeople
+            // dgvAllAppointments
             // 
-            this.dgvAllPeople.AllowUserToAddRows = false;
-            this.dgvAllPeople.AllowUserToDeleteRows = false;
-            this.dgvAllPeople.AllowUserToOrderColumns = true;
-            this.dgvAllPeople.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvAllPeople.BackgroundColor = System.Drawing.Color.White;
-            this.dgvAllPeople.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAllPeople.Location = new System.Drawing.Point(45, 679);
-            this.dgvAllPeople.Name = "dgvAllPeople";
-            this.dgvAllPeople.ReadOnly = true;
-            this.dgvAllPeople.RowHeadersWidth = 62;
-            this.dgvAllPeople.RowTemplate.Height = 28;
-            this.dgvAllPeople.Size = new System.Drawing.Size(1041, 176);
-            this.dgvAllPeople.TabIndex = 70;
+            this.dgvAllAppointments.AllowUserToAddRows = false;
+            this.dgvAllAppointments.AllowUserToDeleteRows = false;
+            this.dgvAllAppointments.AllowUserToOrderColumns = true;
+            this.dgvAllAppointments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvAllAppointments.BackgroundColor = System.Drawing.Color.White;
+            this.dgvAllAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAllAppointments.ContextMenuStrip = this.ctxAppointment;
+            this.dgvAllAppointments.Location = new System.Drawing.Point(45, 679);
+            this.dgvAllAppointments.Name = "dgvAllAppointments";
+            this.dgvAllAppointments.ReadOnly = true;
+            this.dgvAllAppointments.RowHeadersWidth = 62;
+            this.dgvAllAppointments.RowTemplate.Height = 28;
+            this.dgvAllAppointments.Size = new System.Drawing.Size(1041, 176);
+            this.dgvAllAppointments.TabIndex = 70;
             // 
             // lblDrivingApplicationsRecords
             // 
@@ -100,6 +106,22 @@
             this.label3.TabIndex = 71;
             this.label3.Text = "# Records: ";
             // 
+            // ctxAppointment
+            // 
+            this.ctxAppointment.ImageScalingSize = new System.Drawing.Size(24, 24);
+            this.ctxAppointment.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.editToolStripMenuItem,
+            this.takeTestToolStripMenuItem});
+            this.ctxAppointment.Name = "contextMenuStrip1";
+            this.ctxAppointment.Size = new System.Drawing.Size(162, 68);
+            // 
+            // ctrlApplicationBasicInfo1
+            // 
+            this.ctrlApplicationBasicInfo1.Location = new System.Drawing.Point(23, 169);
+            this.ctrlApplicationBasicInfo1.Name = "ctrlApplicationBasicInfo1";
+            this.ctrlApplicationBasicInfo1.Size = new System.Drawing.Size(1079, 472);
+            this.ctrlApplicationBasicInfo1.TabIndex = 16;
+            // 
             // btnClose
             // 
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -114,6 +136,21 @@
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // editToolStripMenuItem
+            // 
+            this.editToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.edit_32;
+            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
+            this.editToolStripMenuItem.Text = "Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
+            // 
+            // takeTestToolStripMenuItem
+            // 
+            this.takeTestToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.Test_32;
+            this.takeTestToolStripMenuItem.Name = "takeTestToolStripMenuItem";
+            this.takeTestToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
+            this.takeTestToolStripMenuItem.Text = "Take Test";
             // 
             // pictureBox3
             // 
@@ -138,13 +175,6 @@
             this.pictureBox2.TabIndex = 15;
             this.pictureBox2.TabStop = false;
             // 
-            // ctrlApplicationBasicInfo1
-            // 
-            this.ctrlApplicationBasicInfo1.Location = new System.Drawing.Point(23, 169);
-            this.ctrlApplicationBasicInfo1.Name = "ctrlApplicationBasicInfo1";
-            this.ctrlApplicationBasicInfo1.Size = new System.Drawing.Size(1079, 472);
-            this.ctrlApplicationBasicInfo1.TabIndex = 16;
-            // 
             // frmVisionTestAppointments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -154,7 +184,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblDrivingApplicationsRecords);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.dgvAllPeople);
+            this.Controls.Add(this.dgvAllAppointments);
             this.Controls.Add(this.pictureBox3);
             this.Controls.Add(this.label21);
             this.Controls.Add(this.ctrlApplicationBasicInfo1);
@@ -163,7 +193,8 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Vision Test Appointments";
             this.Load += new System.EventHandler(this.frmVisionTestAppointments_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvAllPeople)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllAppointments)).EndInit();
+            this.ctxAppointment.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
@@ -178,9 +209,12 @@
         private Applications.Controls.ctrlApplicationBasicInfo ctrlApplicationBasicInfo1;
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.DataGridView dgvAllPeople;
+        private System.Windows.Forms.DataGridView dgvAllAppointments;
         private System.Windows.Forms.Label lblDrivingApplicationsRecords;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.ContextMenuStrip ctxAppointment;
+        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem takeTestToolStripMenuItem;
     }
 }

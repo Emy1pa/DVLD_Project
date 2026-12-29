@@ -52,13 +52,33 @@ namespace DVLD_PresentationLayer.Applications.Controls
             clsApplicationTypes applicationType =
                 clsApplicationTypes.Find(Application.ApplicationTypeID);
 
+            if(applicationType == null)
+            {
+                MessageBox.Show("Application type is not found");
+                return;
+            }
+
             clsPerson Person =
                 clsPerson.Find(Application.ApplicantPersonID);
+
+            if (Person == null)
+            {
+                MessageBox.Show("Person is not found");
+                return;
+            }
 
             _PersonID = Application.ApplicantPersonID;
 
             clsUser User =
                 clsUser.Find(Application.CreatedByUserID);
+
+            if (User == null) {
+
+                MessageBox.Show("User is not found");
+                return;
+            }
+
+
 
             // Application Information
             lblDrivingLicenseApplicationID.Text =
@@ -84,7 +104,7 @@ namespace DVLD_PresentationLayer.Applications.Controls
                 : "Unknown";
 
             // Dates
-            lblDate.Text = Application.ApplicationDate.ToShortDateString();
+            //lblDate.Text = Application.ApplicationDate.ToShortDateString();
 
             lblStatusDate.Text = Application.LastStatusDate.ToShortDateString();
 
