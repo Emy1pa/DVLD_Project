@@ -121,8 +121,28 @@ namespace DVLD_PresentationLayer
             {
                 e.Cancel = true;
             }
-            
 
+            int LocalAppID = (int)dgvDrivingApplications.CurrentRow.Cells[0].Value;
+
+            // Combien de tests a-t-il réussis ? (0, 1, 2 ou 3)
+            int PassedTests = clsLocalDrivingLicenseApplication.GetALLPassedTestsCount(LocalAppID);
+            
+            // Chaque menu est activé seulement si c'est SON tour
+            scheduleVisionTestToolStripMenuItem.Enabled = (PassedTests == 0);
+            scheduleWrittenTestToolStripMenuItem.Enabled = (PassedTests == 1);
+            scheduleStreetTestToolStripMenuItem.Enabled = (PassedTests == 2);
+
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (PassedTests == 3);
+
+            // Les 3 tests sont réussis : tout le sous-menu est désactivé
+            scheduleTestsToolStripMenuItem.Enabled = (PassedTests < 3);
+
+            // ★ La demande n'est plus "New" (Cancelled ou Completed) : pas de tests
+            string Status = dgvDrivingApplications.CurrentRow.Cells["Status"].Value.ToString();
+
+
+            if (Status != "New")
+                scheduleTestsToolStripMenuItem.Enabled = false;
         }
 
         private void cancelApplicationToolStripMenuItem_Click(object sender, EventArgs e)
@@ -168,16 +188,21 @@ namespace DVLD_PresentationLayer
         private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _ShowTestAppointments(1);
+            _RefreshLocalDrivingLicenseApplicationsList();
         }
 
         private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _ShowTestAppointments(2);
+            _RefreshLocalDrivingLicenseApplicationsList();
+
         }
 
         private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _ShowTestAppointments(3);
+            _RefreshLocalDrivingLicenseApplicationsList();
+
         }
     }
 }
