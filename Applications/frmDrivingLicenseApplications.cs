@@ -121,6 +121,8 @@ namespace DVLD_PresentationLayer
             {
                 e.Cancel = true;
             }
+            
+
         }
 
         private void cancelApplicationToolStripMenuItem_Click(object sender, EventArgs e)
@@ -155,11 +157,27 @@ namespace DVLD_PresentationLayer
             }
         }
 
+        private void _ShowTestAppointments(int TestTypeID)
+        {
+            int LocalAppID = (int)dgvDrivingApplications.CurrentRow.Cells[0].Value;
+
+            frmTestAppointments frm = new frmTestAppointments(LocalAppID, TestTypeID);
+            frm.ShowDialog();
+        }
+
         private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmTestAppointments visionTest = new frmTestAppointments((int)dgvDrivingApplications.CurrentRow.Cells[0].Value);
-           
-            visionTest.ShowDialog();
+            _ShowTestAppointments(1);
+        }
+
+        private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _ShowTestAppointments(2);
+        }
+
+        private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _ShowTestAppointments(3);
         }
     }
 }

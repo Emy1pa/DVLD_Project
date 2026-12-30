@@ -33,9 +33,9 @@
             this.lblLocalDrivingLicense = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.label21 = new System.Windows.Forms.Label();
             this.dgvAllAppointments = new System.Windows.Forms.DataGridView();
+            this.ctxAppointment = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.lblDrivingApplicationsRecords = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.ctxAppointment = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.ctrlApplicationBasicInfo1 = new DVLD_PresentationLayer.Applications.Controls.ctrlApplicationBasicInfo();
             this.btnClose = new System.Windows.Forms.Button();
             this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -86,6 +86,15 @@
             this.dgvAllAppointments.Size = new System.Drawing.Size(1041, 176);
             this.dgvAllAppointments.TabIndex = 70;
             // 
+            // ctxAppointment
+            // 
+            this.ctxAppointment.ImageScalingSize = new System.Drawing.Size(24, 24);
+            this.ctxAppointment.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.editToolStripMenuItem,
+            this.takeTestToolStripMenuItem});
+            this.ctxAppointment.Name = "contextMenuStrip1";
+            this.ctxAppointment.Size = new System.Drawing.Size(162, 68);
+            // 
             // lblDrivingApplicationsRecords
             // 
             this.lblDrivingApplicationsRecords.AutoSize = true;
@@ -105,15 +114,6 @@
             this.label3.Size = new System.Drawing.Size(142, 29);
             this.label3.TabIndex = 71;
             this.label3.Text = "# Records: ";
-            // 
-            // ctxAppointment
-            // 
-            this.ctxAppointment.ImageScalingSize = new System.Drawing.Size(24, 24);
-            this.ctxAppointment.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.editToolStripMenuItem,
-            this.takeTestToolStripMenuItem});
-            this.ctxAppointment.Name = "contextMenuStrip1";
-            this.ctxAppointment.Size = new System.Drawing.Size(249, 101);
             // 
             // ctrlApplicationBasicInfo1
             // 
@@ -141,7 +141,7 @@
             // 
             this.editToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.edit_32;
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(248, 32);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
             this.editToolStripMenuItem.Text = "Edit";
             this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
             // 
@@ -149,7 +149,7 @@
             // 
             this.takeTestToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.Test_32;
             this.takeTestToolStripMenuItem.Name = "takeTestToolStripMenuItem";
-            this.takeTestToolStripMenuItem.Size = new System.Drawing.Size(248, 32);
+            this.takeTestToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
             this.takeTestToolStripMenuItem.Text = "Take Test";
             this.takeTestToolStripMenuItem.Click += new System.EventHandler(this.takeTestToolStripMenuItem_Click);
             // 
@@ -176,7 +176,7 @@
             this.pictureBox2.TabIndex = 15;
             this.pictureBox2.TabStop = false;
             // 
-            // frmVisionTestAppointments
+            // frmTestAppointments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -190,7 +190,7 @@
             this.Controls.Add(this.label21);
             this.Controls.Add(this.ctrlApplicationBasicInfo1);
             this.Controls.Add(this.pictureBox2);
-            this.Name = "frmVisionTestAppointments";
+            this.Name = "frmTestAppointments";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Vision Test Appointments";
             this.Load += new System.EventHandler(this.frmVisionTestAppointments_Load);

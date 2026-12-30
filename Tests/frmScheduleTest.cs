@@ -1,6 +1,7 @@
 ﻿using DVLD_BusinessLayer;
 using DVLD_PresentationLayer.Applications.Controls;
 using DVLD_PresentationLayer.Global_Classes;
+using DVLD_PresentationLayer.Properties;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -35,6 +36,24 @@ namespace DVLD_PresentationLayer.Tests
 
             _Mode = (TestAppointmentID == -1) ? enMode.AddNew : enMode.Update;
             
+        }
+
+        public void _LoadTestTypeImage()
+        {
+            switch (_TestTypeID)
+            {
+                case 1:
+                    pictureBox2.Image = Resources.Vision_512;
+                    break;
+
+                case 2:
+                    pictureBox2.Image = Resources.Written_Test_512;
+                    break;
+
+                case 3:
+                    pictureBox2.Image = Resources.driving_test_512;
+                    break;
+            }
         }
 
         public void LoadApplicationInfo()
@@ -83,6 +102,8 @@ namespace DVLD_PresentationLayer.Tests
                 MessageBox.Show("Test Type not found.");
                 return;
             }
+
+            groupBox1.Text = TestType.TestTypeTitle;
 
             int Trials = clsLocalDrivingLicenseApplication.GetTrialsCount(_LocalAppID, _TestTypeID);
 
@@ -243,6 +264,7 @@ namespace DVLD_PresentationLayer.Tests
 
         private void frmScheduleTest_Load(object sender, EventArgs e)
         {
+            _LoadTestTypeImage();
             LoadApplicationInfo();
         }
     }

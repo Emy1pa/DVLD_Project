@@ -14,12 +14,36 @@ namespace DVLD_PresentationLayer.Tests.Test_Types
     public partial class frmTestAppointments : Form
     {
         int  _LocalDrivingApplicationID;
-        int _TestTypeID = 1;
+        int _TestTypeID;
 
-        public frmTestAppointments(int LocalDrivingAppID)
+        public frmTestAppointments(int LocalDrivingAppID, int TestTypeID)
         {
             InitializeComponent();
             _LocalDrivingApplicationID = LocalDrivingAppID;
+            _TestTypeID = TestTypeID;
+        }
+
+        private void _LoadTestTypeTitleAndImage()
+        {
+            switch (_TestTypeID)
+            {
+                case 1:
+                    lblLocalDrivingLicense.Text = "Vision Test Appointments";
+                    pictureBox2.Image = Properties.Resources.Vision_512;
+                    break;
+
+                case 2:
+                    lblLocalDrivingLicense.Text = "Written Test Appointments";
+                    pictureBox2.Image = Properties.Resources.Written_Test_512;
+                    break;
+
+                case 3:
+                    lblLocalDrivingLicense.Text = "Street Test Appointments";
+                    pictureBox2.Image = Properties.Resources.driving_test_512;
+                    break;
+            }
+
+            this.Text = lblLocalDrivingLicense.Text;     // le titre de la fenêtre
         }
         private void _RefreshAppointmentsList()
         {
@@ -29,6 +53,7 @@ namespace DVLD_PresentationLayer.Tests.Test_Types
         }
         private void frmVisionTestAppointments_Load(object sender, EventArgs e)
         {
+            _LoadTestTypeTitleAndImage();
             ctrlApplicationBasicInfo1.LoadApplicationInfo(_LocalDrivingApplicationID);
             _RefreshAppointmentsList();
         }
@@ -38,6 +63,15 @@ namespace DVLD_PresentationLayer.Tests.Test_Types
         }
         private void pictureBox3_Click(object sender, EventArgs e)
         {
+
+            // ① Le test précédent doit être réussi (sauf pour Vision, qui est le premier)
+            if (_TestTypeID > 1 &&
+                !clsTest.DoesPassTestType(_LocalDrivingApplicationID, _TestTypeID - 1))
+            {
+                MessageBox.Show("The person must pass the previous test first.", "Not allowed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             if (clsTest.DoesPassTestType(_LocalDrivingApplicationID, _TestTypeID))
             {
