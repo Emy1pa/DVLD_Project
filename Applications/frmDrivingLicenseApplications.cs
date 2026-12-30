@@ -157,7 +157,7 @@ namespace DVLD_PresentationLayer
 
         private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmVisionTestAppointments visionTest = new frmVisionTestAppointments((int)dgvDrivingApplications.CurrentRow.Cells[0].Value);
+            frmTestAppointments visionTest = new frmTestAppointments((int)dgvDrivingApplications.CurrentRow.Cells[0].Value);
            
             visionTest.ShowDialog();
         }

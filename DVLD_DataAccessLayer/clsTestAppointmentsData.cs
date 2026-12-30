@@ -66,22 +66,24 @@ namespace DVLD_DataAccessLayer
         // ---------------- Update ----------------
         public static bool UpdateTestAppointment(
             int TestAppointmentID,
-            DateTime AppointmentDate)
+            DateTime AppointmentDate, bool IsLocked)
         {
             int rowsAffected = 0;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"UPDATE TestAppointments SET   
-                           AppointmentDate = @AppointmentDate,                              
+                                AppointmentDate = @AppointmentDate, 
+                                IsLocked = @IsLocked
                            WHERE TestAppointmentID = @TestAppointmentID;";
 
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@TestAppointmentID", TestAppointmentID);
             command.Parameters.AddWithValue("@AppointmentDate", AppointmentDate);
+            command.Parameters.AddWithValue("@IsLocked", IsLocked);
 
-            
+
 
             try
             {

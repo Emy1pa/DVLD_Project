@@ -70,6 +70,12 @@ namespace DVLD_PresentationLayer.Tests
             clsPerson Person =
                  clsPerson.Find(Application.ApplicantPersonID);
 
+            if (Person == null)
+            {
+                MessageBox.Show("Person is not found.");
+                return;
+            }
+
             clsTestTypes TestType = clsTestTypes.Find(_TestTypeID);
 
             if (TestType == null)
@@ -112,6 +118,7 @@ namespace DVLD_PresentationLayer.Tests
                         RetakeFees = RetakeType.ApplicationFees;
 
                     gbRetakeTest.Enabled = true;
+                    lblSheduleTest.Text = "Schedule Retake Test";
                 }
                 else
                 {
@@ -129,7 +136,7 @@ namespace DVLD_PresentationLayer.Tests
 
                 if (_Appointment == null)
                 {
-                    MessageBox.Show("Appointment not found.");
+                    MessageBox.Show("Appointment is not found.");
                     btnSave.Enabled = false;
                     return;
                 }
@@ -153,6 +160,7 @@ namespace DVLD_PresentationLayer.Tests
 
                     gbRetakeTest.Enabled = true;
                     lblTestAppID.Text = _Appointment.RetakeTestApplicationID.ToString();
+                    lblSheduleTest.Text = "Schedule Retake Test";
                 }
                 else
                 {
@@ -166,20 +174,23 @@ namespace DVLD_PresentationLayer.Tests
                 // Rendez-vous fermé (test déjà passé) → plus de modification
                 if (_Appointment.IsLocked)
                 {
-                    MessageBox.Show("This appointment is locked: the person already took this test.",
-                        "Locked", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    //MessageBox.Show("This appointment is locked: the person already took this test.",
+                    //    "Locked", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     dtpDate.Enabled = false;
                     btnSave.Enabled = false;
+                    lblSheduleTest.Text = "Schedule Retake Test";
+                    lblRetakeTestMessage.Visible = true;
+                    lblRetakeTestMessage.Text = "Person Already sat for the test, appointment locked";
                 }
             }
 
 
         }
 
-                private void btnClose_Click(object sender, EventArgs e)
-                {
-                    this.Close();
-                }
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+              this.Close();
+        }
 
         private void btnSave_Click(object sender, EventArgs e)
         {

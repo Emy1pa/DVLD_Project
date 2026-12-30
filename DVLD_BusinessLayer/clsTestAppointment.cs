@@ -86,7 +86,7 @@ namespace DVLD_BusinessLayer
             private bool _UpdateTestAppointment()
             {
                 return clsTestAppointmentsData.UpdateTestAppointment(
-                    TestAppointmentID, AppointmentDate);
+                    TestAppointmentID, AppointmentDate, IsLocked);
             }
 
             public bool Save()

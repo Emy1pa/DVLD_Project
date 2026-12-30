@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmScheduleTest));
-            this.lblLocalDrivingLicense = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.lblSheduleTest = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblDrivingLicenseApplicationID = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lblDClass = new System.Windows.Forms.Label();
@@ -62,6 +62,7 @@
             this.pictureBox11 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.lblRetakeTestMessage = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.groupBox1.SuspendLayout();
             this.gbRetakeTest.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
@@ -76,16 +77,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
             // 
-            // lblLocalDrivingLicense
+            // lblSheduleTest
             // 
-            this.lblLocalDrivingLicense.BackColor = System.Drawing.Color.Transparent;
-            this.lblLocalDrivingLicense.Font = new System.Drawing.Font("Arial", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLocalDrivingLicense.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblLocalDrivingLicense.Location = new System.Drawing.Point(265, 170);
-            this.lblLocalDrivingLicense.Name = "lblLocalDrivingLicense";
-            this.lblLocalDrivingLicense.Size = new System.Drawing.Size(221, 39);
-            this.lblLocalDrivingLicense.TabIndex = 16;
-            this.lblLocalDrivingLicense.Text = "Schedule Test";
+            this.lblSheduleTest.BackColor = System.Drawing.Color.Transparent;
+            this.lblSheduleTest.Font = new System.Drawing.Font("Arial", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSheduleTest.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblSheduleTest.Location = new System.Drawing.Point(251, 150);
+            this.lblSheduleTest.Name = "lblSheduleTest";
+            this.lblSheduleTest.Size = new System.Drawing.Size(221, 39);
+            this.lblSheduleTest.TabIndex = 16;
+            this.lblSheduleTest.Text = "Schedule Test";
             // 
             // lblDrivingLicenseApplicationID
             // 
@@ -212,10 +213,11 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.lblRetakeTestMessage);
             this.groupBox1.Controls.Add(this.btnSave);
             this.groupBox1.Controls.Add(this.gbRetakeTest);
             this.groupBox1.Controls.Add(this.pictureBox2);
-            this.groupBox1.Controls.Add(this.lblLocalDrivingLicense);
+            this.groupBox1.Controls.Add(this.lblSheduleTest);
             this.groupBox1.Location = new System.Drawing.Point(17, 24);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(784, 770);
@@ -350,8 +352,9 @@
             // 
             // pictureBox2
             // 
+            this.pictureBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pictureBox2.Image = global::DVLD_PresentationLayer.Properties.Resources.Vision_512;
-            this.pictureBox2.Location = new System.Drawing.Point(284, 25);
+            this.pictureBox2.Location = new System.Drawing.Point(275, 24);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(173, 117);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -433,6 +436,18 @@
             this.pictureBox3.TabIndex = 55;
             this.pictureBox3.TabStop = false;
             // 
+            // lblRetakeTestMessage
+            // 
+            this.lblRetakeTestMessage.BackColor = System.Drawing.Color.Transparent;
+            this.lblRetakeTestMessage.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRetakeTestMessage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblRetakeTestMessage.Location = new System.Drawing.Point(191, 195);
+            this.lblRetakeTestMessage.Name = "lblRetakeTestMessage";
+            this.lblRetakeTestMessage.Size = new System.Drawing.Size(138, 26);
+            this.lblRetakeTestMessage.TabIndex = 19;
+            this.lblRetakeTestMessage.Text = "Schedule Test";
+            this.lblRetakeTestMessage.Visible = false;
+            // 
             // frmScheduleTest
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -483,7 +498,7 @@
 
         #endregion
 
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblLocalDrivingLicense;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblSheduleTest;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label lblDrivingLicenseApplicationID;
         private System.Windows.Forms.PictureBox pictureBox3;
@@ -516,5 +531,6 @@
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.PictureBox pictureBox7;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRetakeTestMessage;
     }
 }
