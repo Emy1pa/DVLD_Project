@@ -18,6 +18,7 @@ namespace DVLD_PresentationLayer
         public PersonCard_Filter()
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
         }
         public void LoadPersonInfo(int PersonID)
         {

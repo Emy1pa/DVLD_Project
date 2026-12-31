@@ -19,6 +19,7 @@ namespace DVLD_PresentationLayer
         public PersonCard()
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
         }
 
         public void LoadPersonInfo(clsPerson Person) {

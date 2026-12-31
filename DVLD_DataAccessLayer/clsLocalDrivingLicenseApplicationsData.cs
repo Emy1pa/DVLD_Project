@@ -575,6 +575,37 @@ namespace DVLD_DataAccessLayer
 
         }
 
+        public static bool CompleteLocalDrivingLicenseApplication(int ApplicationID)
+        {
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"UPDATE Applications
+                     SET ApplicationStatus = 3,
+                         LastStatusDate = @LastStatusDate
+                     WHERE ApplicationID = @ApplicationID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+            command.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
+
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error completing application : " + ApplicationID, ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return rowsAffected > 0;
+        }
+
         public static int GetTrialsCount(int LocalDrivingApplicationID, int TestTypeID) {
 
             int count = 0;

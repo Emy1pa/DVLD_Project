@@ -16,6 +16,7 @@ namespace DVLD_PresentationLayer
         public userInfoCard()
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
         }
 
         public void LoadUserInfo(clsUser User)

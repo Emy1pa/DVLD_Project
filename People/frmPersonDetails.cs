@@ -19,6 +19,7 @@ namespace DVLD_PresentationLayer
         {
             _PersonID = PersonID;
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
         }
 
        

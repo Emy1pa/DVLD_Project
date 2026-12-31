@@ -18,6 +18,7 @@ namespace DVLD_PresentationLayer
         public frmManagePeople()
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
         }
 
         private void _RefreshPeopleList()

@@ -1,4 +1,5 @@
 ﻿using DVLD_BusinessLayer;
+using DVLD_PresentationLayer.Licenses.Local_Licenses;
 using DVLD_PresentationLayer.Tests.Test_Types;
 using System;
 using System.Collections.Generic;
@@ -143,6 +144,8 @@ namespace DVLD_PresentationLayer
 
             if (Status != "New")
                 scheduleTestsToolStripMenuItem.Enabled = false;
+
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (PassedTests == 3 && Status == "New");
         }
 
         private void cancelApplicationToolStripMenuItem_Click(object sender, EventArgs e)
@@ -203,6 +206,13 @@ namespace DVLD_PresentationLayer
             _ShowTestAppointments(3);
             _RefreshLocalDrivingLicenseApplicationsList();
 
+        }
+
+        private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmIssueDrivingLicense issueDrivingLicense = new frmIssueDrivingLicense((int)dgvDrivingApplications.CurrentRow.Cells[0].Value);
+            issueDrivingLicense.ShowDialog();
+            _RefreshLocalDrivingLicenseApplicationsList();
         }
     }
 }

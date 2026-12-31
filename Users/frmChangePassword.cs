@@ -19,6 +19,7 @@ namespace DVLD_PresentationLayer
         public frmChangePassword(int userID)
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
             _UserID = userID;
         }
 

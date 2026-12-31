@@ -31,6 +31,7 @@ namespace DVLD_PresentationLayer
         public frmAddEditPerson(int PersonID)
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
 
             _PersonID = PersonID;
 

@@ -192,9 +192,15 @@ namespace DVLD_BusinessLayer
                 .GetCanceldLocalDrivingLicenseApplications();
         }
 
+
         public static bool CancelApplication(int ApplicationID)
         {
             return clsLocalDrivingLicenseApplicationsData.CancelLocalDrivingLicenseApplication(ApplicationID);
+        }
+
+        public static bool CompleteApplication(int ApplicationID)
+        {
+            return clsLocalDrivingLicenseApplicationsData.CompleteLocalDrivingLicenseApplication(ApplicationID);
         }
 
         public static int GetALLPassedTestsCount(int LocalDrivingID)

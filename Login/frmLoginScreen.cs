@@ -45,11 +45,6 @@ namespace DVLD_PresentationLayer.Users
             }
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
         private void btnUserLogin_Click(object sender, EventArgs e)
         {
             string username = txtUserName.Text.Trim();
@@ -96,5 +91,7 @@ namespace DVLD_PresentationLayer.Users
             this.Close();
 
         }
+
+       
     }
 }

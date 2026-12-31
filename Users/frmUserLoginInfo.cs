@@ -21,6 +21,7 @@ namespace DVLD_PresentationLayer
         {
             _UserID = UserID;
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
         }
 
         private void UserLoginInfo_Load(object sender, EventArgs e)
