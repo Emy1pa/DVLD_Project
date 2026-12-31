@@ -38,6 +38,49 @@ namespace DVLD_BusinessLayer
             CreatedByUserID = -1;
         }
 
+        private clsLicense(int LicenseID, int ApplicationID, int DriverID, int LicenseClass,
+            DateTime IssueDate, DateTime ExpirationDate, string Notes, decimal PaidFees,
+            bool IsActive, enIssueReason IssueReason, int CreatedByUserID)
+        {
+            this.LicenseID = LicenseID;
+            this.ApplicationID = ApplicationID;
+            this.DriverID = DriverID;
+            this.LicenseClass = LicenseClass;
+            this.IssueDate = IssueDate;
+            this.ExpirationDate = ExpirationDate;
+            this.Notes = Notes;
+            this.PaidFees = PaidFees;
+            this.IsActive = IsActive;
+            this.IssueReason = IssueReason;
+            this.CreatedByUserID = CreatedByUserID;
+        }
+
+        // Renvoie le permis qui a ce LicenseID, ou null
+        public static clsLicense Find(int LicenseID)
+        {
+            int ApplicationID = -1, DriverID = -1, LicenseClass = -1, CreatedByUserID = -1;
+            DateTime IssueDate = DateTime.Now, ExpirationDate = DateTime.Now;
+            string Notes = "";
+            decimal PaidFees = 0;
+            bool IsActive = false;
+            byte IssueReason = 1;
+
+            if (clsLicenseData.GetLicenseInfoByID(LicenseID, ref ApplicationID, ref DriverID,
+                    ref LicenseClass, ref IssueDate, ref ExpirationDate, ref Notes,
+                    ref PaidFees, ref IsActive, ref IssueReason, ref CreatedByUserID))
+                return new clsLicense(LicenseID, ApplicationID, DriverID, LicenseClass,
+                    IssueDate, ExpirationDate, Notes, PaidFees, IsActive,
+                    (enIssueReason)IssueReason, CreatedByUserID);
+
+            return null;
+        }
+
+        // Le permis est-il retenu en ce moment ?
+        public bool IsDetained()
+        {
+            return clsLicenseData.IsLicenseDetained(this.LicenseID);
+        }
+
         // Ajout seulement pour l'instant
         public bool Save()
         {

@@ -57,6 +57,8 @@ namespace DVLD_PresentationLayer.Global_Classes
             if (c is TextBox txt) { _StyleTextBox(txt); return; }
             if (c is ComboBox cbx) { _StyleComboBox(cbx); return; }
             if (c is GroupBox gb) { _StyleGroupBox(gb); return; }
+            if (c is TabControl tc) { tc.Font = _ModernFont(tc.Font); return; }
+            if (c is TabPage tp) { tp.BackColor = Background; tp.UseVisualStyleBackColor = false; return; }
             if (c is Panel pnl && !(c is FlowLayoutPanel) && !(c is TableLayoutPanel)) { _StylePanel(pnl); return; }
 
             if (c is RadioButton || c is CheckBox || c is DateTimePicker)

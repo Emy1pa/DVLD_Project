@@ -146,6 +146,9 @@ namespace DVLD_PresentationLayer
                 scheduleTestsToolStripMenuItem.Enabled = false;
 
             issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (PassedTests == 3 && Status == "New");
+
+            // Show License : seulement si le permis a été délivré (demande Completed)
+            showLicenseToolStripMenuItem.Enabled = (Status == "Completed");
         }
 
         private void cancelApplicationToolStripMenuItem_Click(object sender, EventArgs e)
@@ -213,6 +216,32 @@ namespace DVLD_PresentationLayer
             frmIssueDrivingLicense issueDrivingLicense = new frmIssueDrivingLicense((int)dgvDrivingApplications.CurrentRow.Cells[0].Value);
             issueDrivingLicense.ShowDialog();
             _RefreshLocalDrivingLicenseApplicationsList();
+        }
+
+        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvDrivingApplications.CurrentRow == null)
+                return;
+
+            int LocalAppID = (int)dgvDrivingApplications.CurrentRow.Cells[0].Value;
+
+            // LocalAppID → ApplicationID → LicenseID
+            clsLocalDrivingLicenseApplication LocalApp = clsLocalDrivingLicenseApplication.FindByID(LocalAppID);
+
+            if (LocalApp == null)
+                return;
+
+            int LicenseID = clsLicense.GetLicenseIDByApplicationID(LocalApp.ApplicationID);
+
+            if (LicenseID == -1)
+            {
+                MessageBox.Show("No license was issued for this application.", "Not found",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
+            frm.ShowDialog();
         }
     }
 }

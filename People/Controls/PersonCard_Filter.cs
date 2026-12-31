@@ -117,6 +117,10 @@ namespace DVLD_PresentationLayer
         {
             if (PersonID != -1)
             {
+                // Afficher le nouvel ID dans le filtre (recherche par Person ID)
+                cbxFilterPerson.SelectedIndex = 1;
+                txtPersonFilter.Text = PersonID.ToString();
+
                 LoadPersonInfo(PersonID);
             }
         }

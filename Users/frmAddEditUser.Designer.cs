@@ -319,7 +319,7 @@
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.lblModeUser);
             this.Name = "frmAddEditUser";
-            this.Text = "frmAddNewUser";
+            this.Text = "Add / Edit User";
             this.Load += new System.EventHandler(this.frmAddEditUser_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);

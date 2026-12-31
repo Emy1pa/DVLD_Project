@@ -16,6 +16,7 @@ namespace DVLD_PresentationLayer
         public frmManageUsers()
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
         }
 
         private void _RefreshUsersList()

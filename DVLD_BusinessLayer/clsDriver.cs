@@ -43,6 +43,19 @@ namespace DVLD_BusinessLayer
             return null;
         }
 
+        // Renvoie le conducteur qui a ce DriverID, ou null
+        public static clsDriver FindByDriverID(int DriverID)
+        {
+            int PersonID = -1, CreatedByUserID = -1;
+            DateTime CreatedDate = DateTime.Now;
+
+            if (clsDriversData.GetDriverInfoByID(DriverID, ref PersonID,
+                    ref CreatedByUserID, ref CreatedDate))
+                return new clsDriver(DriverID, PersonID, CreatedByUserID, CreatedDate);
+
+            return null;
+        }
+
         // Ajout seulement (un conducteur ne se modifie pas)
         public bool Save()
         {

@@ -298,7 +298,7 @@
             this.Controls.Add(this.label1);
             this.Name = "frmManageUsers";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "frmManageUsers";
+            this.Text = "Manage Users";
             this.Load += new System.EventHandler(this.frmManageUsers_Load);
             this.contextMenuUserStrip.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllUsers)).EndInit();

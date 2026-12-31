@@ -23,6 +23,7 @@ namespace DVLD_PresentationLayer
         public frmAddEditUser(int UserID)
         {
             InitializeComponent();
+            DVLD_PresentationLayer.Global_Classes.clsTheme.Apply(this);
 
             _UserID = UserID;   
             if (_UserID == -1)
